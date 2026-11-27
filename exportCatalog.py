@@ -3,6 +3,7 @@
 
 import argparse
 from hashlib import sha256
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -133,11 +134,36 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
     )
 
 
+class PagesMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hasGrid = False
+        self.scriptOpen = False
+        self.hasModule = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "div" and attrs.get("id") == "grid":
+            self.hasGrid = True
+        if tag == "script":
+            self.scriptOpen = True
+            self.hasModule |= attrs.get("type") == "module" and attrs.get("src", "").partition("?")[0] == "./catalog.js"
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.scriptOpen = False
+
+
 def buildPages(output):
     data = snapshot.read_bytes()
     index = json.loads(data)
     if index["mode"] != "public":
         raise ValueError("只允许构建公开目录")
+    markup = PagesMarkup()
+    markup.feed((root / "web" / "index.html").read_text(encoding="utf-8"))
+    markup.close()
+    if markup.scriptOpen or not markup.hasGrid or not markup.hasModule:
+        raise ValueError("首页缺少插件列表或脚本标记不完整，停止发布")
     output.mkdir()
     (output / "api").mkdir()
     for name in ("index.html", "catalog.js", "styles.css"):
