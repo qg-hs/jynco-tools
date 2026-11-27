@@ -18,6 +18,7 @@ snapshot = pages / "catalog.json"
 packagePattern = re.compile(r"/packages/([0-9]+)/([a-f0-9]{64})/([^/?#]+)")
 coverPattern = re.compile(r"([a-f0-9]{64})\.(png|jpg|webp|gif)")
 maxCoverBytes = 4 * 1024 * 1024
+builtinNodes = {195}
 
 
 def packageParts(plugin):
@@ -60,7 +61,29 @@ def coverContent(source, filename):
     return data
 
 
-def exportCatalog(approved, coverIndex=None):
+def nativeNode(pluginId, source):
+    source = source.resolve(strict=True)
+    if not source.is_file() or not re.fullmatch(formats["node"], source.name):
+        raise ValueError(f"无效的景初节点文件（ID {pluginId}）")
+    data = read_package(source)
+    if len(data) > maxBytes or compatibility("node", source.name, data):
+        raise ValueError(f"节点未通过景初格式验证（ID {pluginId}）")
+    header = re.match(rb"/\*! jyncoNode:(.+?) \*/\r?\n", data)
+    if not header:
+        raise ValueError(f"节点缺少元数据（ID {pluginId}）")
+    meta = json.loads(header[1])
+    digest = sha256(data).hexdigest()
+    record = {
+        "name": meta["displayName"], "supplier": meta["author"], "version": meta["version"],
+        "identifier": source.name.removesuffix(".umd.js"),
+        "status": "ready", "packagePath": f"/packages/{pluginId}/{digest}/{source.name}",
+    }
+    if not all(isinstance(meta[k], str) and 0 < len(meta[k]) <= 200 for k in ("displayName", "author", "version")):
+        raise ValueError(f"节点元数据无效（ID {pluginId}）")
+    return record, data
+
+
+def exportCatalog(approved, coverIndex=None, nativeNodes=None):
     plugins, routes, _ = catalog()
     fields = ("id", "type", "name", "identifier", "version", "supplier")
     summaries = json.loads((pages / "summaries.json").read_text(encoding="utf-8"))
@@ -68,18 +91,31 @@ def exportCatalog(approved, coverIndex=None):
     known = {plugin["id"] for plugin in plugins if plugin["status"] == "ready"}
     if approved - known:
         raise ValueError(f"没有可用安装包的 ID：{sorted(approved - known)}")
+    nativeNodes = nativeNodes or {}
+    if set(nativeNodes) - {plugin["id"] for plugin in plugins if plugin["type"] == "node"} or set(nativeNodes) & builtinNodes:
+        raise ValueError("景初节点必须对应非内置的原目录节点 ID")
     records = []
     packages = []
     for plugin in plugins:
+        pluginId = plugin["id"]
+        if plugin["type"] != "node" and pluginId not in approved:
+            continue
         record = {key: plugin[key] for key in fields}
-        record["description"] = summaries.get(str(plugin["id"]), "")
+        record["description"] = summaries.get(str(pluginId), "")
         record["status"] = "unpublished" if plugin["status"] == "ready" else plugin["status"]
-        filename = covers.get(str(plugin["id"]))
+        if pluginId in nativeNodes:
+            metadata, content = nativeNode(pluginId, nativeNodes[pluginId])
+            record.update(metadata)
+            relative, _ = packageParts(record)
+            packages.append((pages / relative, content))
+        elif pluginId in builtinNodes:
+            record.update(status="builtin", supplier="景初", version="")
+        filename = covers.get(str(pluginId)) if pluginId not in nativeNodes and pluginId not in builtinNodes else None
         if filename:
             data = coverContent(coverIndex.parent / "coverFiles" / filename, filename)
             record["coverPath"] = f"covers/{filename}"
             packages.append((pages / record["coverPath"], data))
-        if plugin["id"] in approved:
+        if pluginId in approved:
             record.update(status="ready", packagePath=plugin["packagePath"])
             relative, digest = packageParts(record)
             source, _ = routes[record["packagePath"]]
@@ -131,6 +167,7 @@ if __name__ == "__main__":
     options.add_argument("--build-pages", type=Path, help="将公开内容写入新的构建目录")
     parser.add_argument("--source-dir", type=Path, help="同步脚本的输出目录，默认项目目录")
     parser.add_argument("--cover-index", type=Path, help="明确允许公开的封面索引，图片放在同目录的 coverFiles 中")
+    parser.add_argument("--native-node", action="append", default=[], metavar="ID=FILE", help="发布由景初脚手架构建的原生节点，可重复")
     args = parser.parse_args()
     try:
         if args.build_pages:
@@ -139,6 +176,10 @@ if __name__ == "__main__":
             if args.source_dir:
                 servePlugins.root = args.source_dir.resolve()
                 servePlugins.manifest = servePlugins.root / "plugins.json"
-            exportCatalog(set(args.publish_package or ()), args.cover_index.resolve() if args.cover_index else None)
+            nativeNodes = {}
+            for value in args.native_node:
+                idText, file = value.split("=", 1)
+                nativeNodes[int(idText)] = Path(file)
+            exportCatalog(set(args.publish_package or ()), args.cover_index.resolve() if args.cover_index else None, nativeNodes)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"{error}\n")

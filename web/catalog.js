@@ -1,7 +1,8 @@
 const labels = { node: "节点", tool: "工具", skill: "技能", ext: "文件扩展", agent: "团队", provider: "供应商" };
-const statusLabels = { ready: "可安装", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
+const statusLabels = { ready: "可安装", builtin: "景初内置", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
 const publicHints = {
   ready: "仅安装你信任的插件；景初会在安装前要求确认。",
+  builtin: "景初已随桌面端提供此节点。在画布中添加「3D导演台」，无需重复安装。",
   legacy: "当前包使用 Toonflow 旧格式，需要用景初脚手架重新构建。",
   unverified: "文件缺少可信的 SHA-256 或校验不一致，暂不开放下载。",
   missing: "尚未取得可用的安装包。",
@@ -127,7 +128,7 @@ function details(plugin) {
   document.querySelector("#detailType").textContent = labels[plugin.type] || plugin.type;
   document.querySelector("#detailTitle").textContent = plugin.name || plugin.identifier || "未命名插件";
   document.querySelector("#detailCover").replaceChildren(cover(plugin));
-  document.querySelector("#detailVersion").textContent = plugin.version || "未提供";
+  document.querySelector("#detailVersion").textContent = status === "builtin" ? "随客户端" : plugin.version || "未提供";
   document.querySelector("#detailSupplier").textContent = plugin.supplier || "未提供";
   document.querySelector("#detailIdentifier").textContent = plugin.identifier || "未提供";
   document.querySelector("#detailStatus").textContent = statusLabels[status] || statusLabels.unpublished;
