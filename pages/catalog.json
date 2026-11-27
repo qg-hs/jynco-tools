@@ -58,13 +58,13 @@
     {
       "id": 165,
       "type": "node",
-      "name": "视频尾帧/视频结尾参考",
-      "identifier": "wlqshipin",
-      "version": "1.0.1",
-      "supplier": "伍六柒",
-      "description": "从上游视频取出最后一帧或最后三秒。只有下游模型支持视频参考时，才传递尾段视频。",
-      "status": "legacy",
-      "coverPath": "covers/ab19b7f4803cfc3b799215fa2f1a0e6f92bdb8837244fdf0faa39dde7a46f9c3.webp"
+      "name": "视频尾帧（景初版）",
+      "identifier": "tailImageNode",
+      "version": "1.0.0",
+      "supplier": "qg-hs",
+      "description": "接收景初画布上的工作区视频，提取最后一个可解码画面并输出 PNG。暂不导出尾段视频。",
+      "status": "ready",
+      "packagePath": "/packages/165/97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c/tailImageNode.umd.js"
     },
     {
       "id": 160,

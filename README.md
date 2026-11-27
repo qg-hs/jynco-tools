@@ -18,6 +18,8 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 原生节点源码位于 `nodes/`。在已安装依赖的景初源码旁，可用
 `bash nodes/canvasNote/build.sh <景初源码目录> <新的输出目录>` 构建便利贴；构建只写临时目录和指定输出。
 发布时用 `--native-node 110=<输出目录>/canvasNote.umd.js` 替换原目录条目。这是独立实现，不迁移旧版便签数据。
+视频尾帧可用 `bash nodes/buildNode.sh nodes/videoTail <景初源码目录> <新的输出目录>` 构建，
+发布参数为 `--native-node 165=<输出目录>/tailImageNode.umd.js`。它接收一个工作区视频并输出 PNG，不导出尾段视频。
 
 `python3 -B exportCatalog.py --build-pages _site` 可生成本地预览产物（要求 `_site` 不存在）。构建会复核引用包的 SHA-256。
 撤下下载时，从快照移除相应包链接并重新部署；已进入公开 Git 历史或被下载的副本不会因此收回。
