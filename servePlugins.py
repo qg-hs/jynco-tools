@@ -151,10 +151,12 @@ def catalog():
             record = {key: row[key][:limit] if isinstance(row.get(key), str) else "" for key, limit in
                       (("name", 300), ("identifier", 160), ("version", 100), ("description", 8000), ("supplier", 200), ("sourceFileName", 220))}
             record.update(id=plugin_id, type=kind, status=status, hint=hint)
+            if status == "unverified":
+                record["sha256Check"] = "mismatch" if row["download"].get("status") == "hash_mismatch" else "missing"
             if package:
                 file, digest = package
                 route = f"/packages/{plugin_id}/{digest}/{quote(file.name, safe='')}"
-                record["packagePath"] = route
+                record.update(packagePath=route, sha256=digest, sha256Source="market")
                 routes[route] = package
             all_plugins.append(record)
     return all_plugins, routes, index.get("source", {}).get("collectedAt", "")

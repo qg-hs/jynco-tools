@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="浏览和搜索景初插件目录。">
   <title>景初 · 插件工坊</title>
-  <link rel="stylesheet" href="./styles.css?r=details">
-  <script type="module" src="./catalog.js?r=node-release"></script>
+  <link rel="stylesheet" href="./styles.css?r=sha256">
+  <script type="module" src="./catalog.js?r=sha256"></script>
 </head>
 <body>
   <header class="topBar">
@@ -66,7 +66,7 @@
     </section>
   </main>
 
-  <footer class="shell siteFooter"><span>景初 · 插件工坊</span><span id="catalogFooter"></span></footer>
+  <footer class="shell siteFooter"><span>景初 · 插件工坊</span><span id="catalogFooter"></span><a id="checksumList" href="./SHA256SUMS" hidden>SHA-256 校验清单</a></footer>
   <dialog id="details" class="details" aria-labelledby="detailTitle">
     <div class="detailHeader"><div><p id="detailType" class="eyebrow"></p><h2 id="detailTitle"></h2></div><button id="closeDetail" class="iconButton" type="button" aria-label="关闭详情">×</button></div>
     <div id="detailCover" class="detailCover"></div>
@@ -75,6 +75,7 @@
       <div><dt>提供者</dt><dd id="detailSupplier"></dd></div>
       <div><dt>插件标识</dt><dd id="detailIdentifier"></dd></div>
       <div><dt>安装状态</dt><dd id="detailStatus"></dd></div>
+      <div id="detailChecksumRow" class="detailChecksum" hidden><dt>SHA-256 · <span id="detailChecksumSource"></span></dt><dd><code id="detailChecksum"></code></dd></div>
     </dl>
     <h3 class="detailSection">功能说明</h3>
     <p id="detailDescription" class="detailDescription"></p>

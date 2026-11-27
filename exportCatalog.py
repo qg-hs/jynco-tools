@@ -26,6 +26,8 @@ def packageParts(plugin):
     match = packagePattern.fullmatch(plugin["packagePath"])
     if not match or match[1] != str(plugin["id"]) or plugin["status"] != "ready":
         raise ValueError(f"目录中有无效的包路径（ID {plugin['id']}）")
+    if plugin.get("sha256") != match[2] or plugin.get("sha256Source") not in ("jynco-build", "market"):
+        raise ValueError(f"安装包缺少可信的 SHA-256 或与路径不符（ID {plugin['id']}）")
     name = unquote(match[3], errors="strict")
     pattern = formats.get(plugin["type"])
     if (not pattern or len(name.encode("utf-16-le")) > 256
@@ -78,6 +80,7 @@ def nativeNode(pluginId, source):
         "name": meta["displayName"], "supplier": meta["author"], "version": meta["version"],
         "identifier": source.name.removesuffix(".umd.js"),
         "status": "ready", "packagePath": f"/packages/{pluginId}/{digest}/{source.name}",
+        "sha256": digest, "sha256Source": "jynco-build",
     }
     if not all(isinstance(meta[k], str) and 0 < len(meta[k]) <= 200 for k in ("displayName", "author", "version")):
         raise ValueError(f"节点元数据无效（ID {pluginId}）")
@@ -95,6 +98,8 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
     nativeNodes = nativeNodes or {}
     if set(nativeNodes) - {plugin["id"] for plugin in plugins if plugin["type"] == "node"} or set(nativeNodes) & builtinNodes:
         raise ValueError("景初节点必须对应非内置的原目录节点 ID")
+    if set(nativeNodes) & approved:
+        raise ValueError("同一个节点不能同时选择景初构建包和上游包")
     records = []
     packages = []
     for plugin in plugins:
@@ -104,9 +109,12 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
         record = {key: plugin[key] for key in fields}
         record["description"] = summaries.get(str(pluginId), "")
         record["status"] = "unpublished" if plugin["status"] == "ready" else plugin["status"]
+        if "sha256Check" in plugin:
+            record["sha256Check"] = plugin["sha256Check"]
         if pluginId in nativeNodes:
             metadata, content = nativeNode(pluginId, nativeNodes[pluginId])
             record.update(metadata)
+            record.pop("sha256Check", None)
             relative, _ = packageParts(record)
             packages.append((pages / relative, content))
         elif pluginId in builtinNodes:
@@ -117,7 +125,7 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
             record["coverPath"] = f"covers/{filename}"
             packages.append((pages / record["coverPath"], data))
         if pluginId in approved:
-            record.update(status="ready", packagePath=plugin["packagePath"])
+            record.update(status="ready", packagePath=plugin["packagePath"], sha256=plugin["sha256"], sha256Source="market")
             relative, digest = packageParts(record)
             source, _ = routes[record["packagePath"]]
             packages.append((pages / relative, verifiedPackage(source, digest, record)))
@@ -168,6 +176,7 @@ def buildPages(output):
     (output / "api").mkdir()
     for name in ("index.html", "catalog.js", "styles.css"):
         copyfile(root / "web" / name, output / name)
+    checksums = []
     for plugin in index["plugins"]:
         path = plugin.get("coverPath", "")
         if path:
@@ -177,12 +186,16 @@ def buildPages(output):
             (output / "covers").mkdir(exist_ok=True)
             (output / path).write_bytes(coverContent(pages / path, match[1]))
         if "packagePath" not in plugin:
+            if plugin.get("status") == "ready" or "sha256" in plugin or "sha256Source" in plugin:
+                raise ValueError(f"无安装包的目录记录不能发布校验值（ID {plugin['id']}）")
             continue
         relative, digest = packageParts(plugin)
         content = verifiedPackage(pages / relative, digest, plugin)
         target = output / relative
         target.parent.mkdir(exist_ok=True, parents=True)
         target.write_bytes(content)
+        checksums.append(f"{digest}  {relative.as_posix()}\n")
+    (output / "SHA256SUMS").write_text("".join(sorted(checksums)), encoding="utf-8")
     (output / "api" / "catalog.json").write_bytes(data)
 
 

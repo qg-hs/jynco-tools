@@ -24,6 +24,9 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 发布参数为 `--native-node 109=<输出目录>/paragraphSplitNode.umd.js`。使用 `bun test nodes/paragraphSplit/tests` 运行拆分与排布测试。
 
 `python3 -B exportCatalog.py --build-pages _site` 可生成本地预览产物（要求 `_site` 不存在）。构建会复核引用包的 SHA-256。
+站点发布 `SHA256SUMS`，可在产物目录运行 `shasum -a 256 -c SHA256SUMS`。已发布包的详情标明校验值来源：
+景初工坊构建包按发布产物记录，市场包必须与上游声明匹配。仅有本地哈希不代表上游校验通过；不匹配的市场包不发布。
+当前景初安装协议不会读取此清单，公开校验值用于发布门禁和手动复核。
 撤下下载时，从快照移除相应包链接并重新部署；已进入公开 Git 历史或被下载的副本不会因此收回。
 
 ## 本地模式

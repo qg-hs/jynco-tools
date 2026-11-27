@@ -64,7 +64,9 @@
       "supplier": "qg-hs",
       "description": "接收景初画布上的工作区视频，提取最后一个可解码画面并输出 PNG。暂不导出尾段视频。",
       "status": "ready",
-      "packagePath": "/packages/165/97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c/tailImageNode.umd.js"
+      "packagePath": "/packages/165/97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c/tailImageNode.umd.js",
+      "sha256": "97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c",
+      "sha256Source": "jynco-build"
     },
     {
       "id": 160,
@@ -129,7 +131,9 @@
       "supplier": "qg-hs",
       "description": "在景初画布中记录备忘或审阅意见，有四种颜色可选，内容随画布保存，不参与生成。",
       "status": "ready",
-      "packagePath": "/packages/110/17f587e3752238f4dccc5a65dc4d3f4854eb52bc60b6af6f8a089330c976cfa9/canvasNote.umd.js"
+      "packagePath": "/packages/110/17f587e3752238f4dccc5a65dc4d3f4854eb52bc60b6af6f8a089330c976cfa9/canvasNote.umd.js",
+      "sha256": "17f587e3752238f4dccc5a65dc4d3f4854eb52bc60b6af6f8a089330c976cfa9",
+      "sha256Source": "jynco-build"
     },
     {
       "id": 109,
@@ -140,7 +144,9 @@
       "supplier": "qg-hs",
       "description": "连接一个文本输出，预览后按空行拆分为可编辑、可连线的景初文本节点，保留围栏代码块内的空行。",
       "status": "ready",
-      "packagePath": "/packages/109/cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273/paragraphSplitNode.umd.js"
+      "packagePath": "/packages/109/cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273/paragraphSplitNode.umd.js",
+      "sha256": "cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273",
+      "sha256Source": "jynco-build"
     },
     {
       "id": 108,
@@ -184,6 +190,7 @@
       "supplier": "啦啦啦啦啦",
       "description": "从实拍视频生成逐帧深度画面，保留动作、走位和空间关系，去除人物外观和颜色。",
       "status": "unverified",
+      "sha256Check": "mismatch",
       "coverPath": "covers/bce39a2421acd26a16b8b13e79011b7c20e094f006a6a74fd02022564c24dd3a.webp"
     },
     {
@@ -195,6 +202,7 @@
       "supplier": "左天",
       "description": "面向视频剪辑的多轨时间线，管理素材、音频、字幕与效果，并预览和规划导出。",
       "status": "unverified",
+      "sha256Check": "mismatch",
       "coverPath": "covers/e51612171c03f17695c2c224daccc4aed6410f1c45ef0ab58e4118405b8a681e.webp"
     },
     {
@@ -207,7 +215,9 @@
       "description": "覆盖短剧从创意或剧本到分镜、素材、音色、提示词、生成验收和剪辑交付的流程。",
       "status": "ready",
       "coverPath": "covers/eb18d8514d3abdf8f69edaefdb515cca7e8b3b0e7166ee2c0cfb633178824488.webp",
-      "packagePath": "/packages/206/222b718023450f60af6e986de632ce4be191ad40fe6bc718ca1b969ca3f31f33/djzs.zip"
+      "packagePath": "/packages/206/222b718023450f60af6e986de632ce4be191ad40fe6bc718ca1b969ca3f31f33/djzs.zip",
+      "sha256": "222b718023450f60af6e986de632ce4be191ad40fe6bc718ca1b969ca3f31f33",
+      "sha256Source": "market"
     },
     {
       "id": 205,
@@ -219,7 +229,9 @@
       "description": "将短剧剧本整理成角色、场景和道具设计，再生成子镜表、光位方案与 H3 视频提示词。",
       "status": "ready",
       "coverPath": "covers/ad78c3650705baaa5067f09f414d8521535a9bf4a56cfaa49db4d8fde10fa97e.webp",
-      "packagePath": "/packages/205/6ac6835b61deb0d5242944dda01b73abd5a358e17423b527e2bde4f7188120fe/h3-duanju-director.zip"
+      "packagePath": "/packages/205/6ac6835b61deb0d5242944dda01b73abd5a358e17423b527e2bde4f7188120fe/h3-duanju-director.zip",
+      "sha256": "6ac6835b61deb0d5242944dda01b73abd5a358e17423b527e2bde4f7188120fe",
+      "sha256Source": "market"
     },
     {
       "id": 201,
@@ -230,7 +242,9 @@
       "supplier": "kikiki",
       "description": "支持单条台词、镜头或提示词修改，也覆盖漫剧项目的剧本、资产、分镜、生成提示词和后期声音。",
       "status": "ready",
-      "packagePath": "/packages/201/0297a9383711c3ec47265ab0634f197c745ebc6cf7b8d230f026db064d610084/script-writing-studio-optimized.zip"
+      "packagePath": "/packages/201/0297a9383711c3ec47265ab0634f197c745ebc6cf7b8d230f026db064d610084/script-writing-studio-optimized.zip",
+      "sha256": "0297a9383711c3ec47265ab0634f197c745ebc6cf7b8d230f026db064d610084",
+      "sha256Source": "market"
     },
     {
       "id": 199,
@@ -242,7 +256,9 @@
       "description": "根据规格、画面连续性和台词逐镜审片，定位需要返工的片段并给出针对性修改建议。",
       "status": "ready",
       "coverPath": "covers/d2bff8bafc44312aa4fe02235bbb4874afbc8b69908b5ce452894f178faa48ee.webp",
-      "packagePath": "/packages/199/b2f50c807931bd6850103356a7f4efeffe109999733899be43a883798a3eb774/shotReviewWorkflow.zip"
+      "packagePath": "/packages/199/b2f50c807931bd6850103356a7f4efeffe109999733899be43a883798a3eb774/shotReviewWorkflow.zip",
+      "sha256": "b2f50c807931bd6850103356a7f4efeffe109999733899be43a883798a3eb774",
+      "sha256Source": "market"
     },
     {
       "id": 161,
@@ -254,7 +270,9 @@
       "description": "按导演、表演、摄影和场记等角色协作审查叙事视频，产出分场设计、提示词和连续性记录。",
       "status": "ready",
       "coverPath": "covers/3cc8f4abe490f83353213ecee4e78188152a250c20f9e4272312fa6bc712688b.webp",
-      "packagePath": "/packages/161/49acd16b6a55b38d64b74622769401189c0d8a358ff4c5f667f4efa1b90b79bc/leos-six-department-directing-team-skill-v1.zip"
+      "packagePath": "/packages/161/49acd16b6a55b38d64b74622769401189c0d8a358ff4c5f667f4efa1b90b79bc/leos-six-department-directing-team-skill-v1.zip",
+      "sha256": "49acd16b6a55b38d64b74622769401189c0d8a358ff4c5f667f4efa1b90b79bc",
+      "sha256Source": "market"
     },
     {
       "id": 146,
@@ -266,7 +284,9 @@
       "description": "用一个总控技能组织多种短剧制作模块，按任务调度剧本、分镜、素材和生成检查。",
       "status": "ready",
       "coverPath": "covers/a46f21c659d29f5817e78dc42289f96653acc2bfeb108644e49fd1fbd3f46341.webp",
-      "packagePath": "/packages/146/3ad6938dd3a5a085ae0c169ca51a16cd7b0251b3c76c8fae3b5083adfac2d369/manju-laoli-skill-main.zip"
+      "packagePath": "/packages/146/3ad6938dd3a5a085ae0c169ca51a16cd7b0251b3c76c8fae3b5083adfac2d369/manju-laoli-skill-main.zip",
+      "sha256": "3ad6938dd3a5a085ae0c169ca51a16cd7b0251b3c76c8fae3b5083adfac2d369",
+      "sha256Source": "market"
     },
     {
       "id": 121,
@@ -278,7 +298,9 @@
       "description": "将故事或单个镜头拆解为视频提示词，结合风格、情绪、光影和取景调整生成效果。",
       "status": "ready",
       "coverPath": "covers/a1bff41dce6667a7eb50984a115dafe545d44dcdbdd8033d599be98ffc8ec0fe.webp",
-      "packagePath": "/packages/121/ed47573048d1db08aa9edf2ea85c4747dd516bade69c492b785b90758a101db8/cinematic-director-zh.zip"
+      "packagePath": "/packages/121/ed47573048d1db08aa9edf2ea85c4747dd516bade69c492b785b90758a101db8/cinematic-director-zh.zip",
+      "sha256": "ed47573048d1db08aa9edf2ea85c4747dd516bade69c492b785b90758a101db8",
+      "sha256Source": "market"
     },
     {
       "id": 111,
@@ -290,7 +312,9 @@
       "description": "按自然语言指定的时间点设计冲击帧，为视频后期增加瞬间的视觉强化效果。",
       "status": "ready",
       "coverPath": "covers/c55ae95e05e6ec5512aa89913a3a14f87bb51883d9760cb6841d7a5349a75655.webp",
-      "packagePath": "/packages/111/e80f259574ec952ba6ae2c814906b5f9cb06f2f0028c711095923123551f3e5a/impact-frame-studio.zip"
+      "packagePath": "/packages/111/e80f259574ec952ba6ae2c814906b5f9cb06f2f0028c711095923123551f3e5a/impact-frame-studio.zip",
+      "sha256": "e80f259574ec952ba6ae2c814906b5f9cb06f2f0028c711095923123551f3e5a",
+      "sha256Source": "market"
     }
   ]
 }

@@ -1,5 +1,6 @@
 const labels = { node: "节点", tool: "工具", skill: "技能", ext: "文件扩展", agent: "团队", provider: "供应商" };
 const statusLabels = { ready: "可安装", builtin: "景初内置", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
+const checksumSources = { "jynco-build": "景初工坊构建", market: "上游市场校验" };
 const publicHints = {
   ready: "仅安装你信任的插件；景初会在安装前要求确认。",
   builtin: "景初已随桌面端提供此节点。在画布中添加「3D导演台」，无需重复安装。",
@@ -73,10 +74,11 @@ function cover(plugin) {
 
 function packageAddress(plugin) {
   const path = plugin.packagePath || "";
-  const match = /^\/packages\/(\d+)\/[a-f0-9]{64}\/([^/?#]+)$/.exec(path);
+  const match = /^\/packages\/(\d+)\/([a-f0-9]{64})\/([^/?#]+)$/.exec(path);
   if (plugin.status !== "ready" || !Object.hasOwn(labels, plugin.type) || match?.[1] !== String(plugin.id)) return null;
+  if (plugin.sha256 !== undefined && plugin.sha256 !== match[2]) return null;
   try {
-    const filename = decodeURIComponent(match[2]);
+    const filename = decodeURIComponent(match[3]);
     if (!filename || filename === "." || filename === ".." || /[\\/\u0000-\u001f\u007f]/.test(filename)) return null;
     const base = new URL("./", import.meta.url);
     const address = new URL("." + path, base);
@@ -85,6 +87,18 @@ function packageAddress(plugin) {
   } catch {
     return null;
   }
+}
+
+function statusLabel(plugin, status) {
+  return status === "unverified" && plugin.sha256Check === "mismatch"
+    ? "校验不一致" : statusLabels[status] || statusLabels.unpublished;
+}
+
+function statusHint(plugin, status) {
+  if (status === "unverified" && plugin.sha256Check === "mismatch") {
+    return "下载文件的 SHA-256 与上游声明不一致，未开放下载或安装。";
+  }
+  return state.publicCatalog ? publicHints[status] || publicHints.unpublished : plugin.hint || "";
 }
 
 function appendPackageActions(actions, plugin, address) {
@@ -131,9 +145,13 @@ function details(plugin) {
   document.querySelector("#detailVersion").textContent = status === "builtin" ? "随客户端" : plugin.version || "未提供";
   document.querySelector("#detailSupplier").textContent = plugin.supplier || "未提供";
   document.querySelector("#detailIdentifier").textContent = plugin.identifier || "未提供";
-  document.querySelector("#detailStatus").textContent = statusLabels[status] || statusLabels.unpublished;
+  document.querySelector("#detailStatus").textContent = statusLabel(plugin, status);
+  const showChecksum = Boolean(address && Object.hasOwn(checksumSources, plugin.sha256Source) && plugin.sha256);
+  document.querySelector("#detailChecksumRow").hidden = !showChecksum;
+  document.querySelector("#detailChecksum").textContent = showChecksum ? plugin.sha256 : "";
+  document.querySelector("#detailChecksumSource").textContent = showChecksum ? checksumSources[plugin.sha256Source] : "";
   document.querySelector("#detailDescription").textContent = plugin.description || "暂无插件说明。";
-  document.querySelector("#detailHint").textContent = state.publicCatalog ? publicHints[status] || publicHints.unpublished : plugin.hint || "";
+  document.querySelector("#detailHint").textContent = statusHint(plugin, status);
   const actions = document.querySelector("#detailActions");
   actions.replaceChildren();
   appendPackageActions(actions, plugin, address);
@@ -145,9 +163,9 @@ function card(plugin) {
   const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
   const item = element("article", "card");
   const top = cover(plugin);
-  const badge = element("span", "badge", statusLabels[status] || statusLabels.unpublished);
+  const badge = element("span", "badge", statusLabel(plugin, status));
   badge.dataset.status = status;
-  badge.title = state.publicCatalog ? publicHints[status] || publicHints.unpublished : plugin.hint || "";
+  badge.title = statusHint(plugin, status);
   top.append(badge);
   const heading = element("h3", "", plugin.name || plugin.identifier || "未命名插件");
   const meta = [labels[plugin.type] || plugin.type, plugin.version && "v" + plugin.version.replace(/^v/i, ""), plugin.supplier].filter(Boolean).join("  ·  ");
@@ -214,6 +232,7 @@ async function load() {
     for (const item of document.querySelectorAll("[data-install-only]")) item.hidden = state.publicCatalog && !ready.size;
     if (state.publicCatalog && !ready.size) check.checked = false;
     document.querySelector("#catalogMode").textContent = state.publicCatalog ? "公开目录" : "本地目录";
+    document.querySelector("#checksumList").hidden = !state.publicCatalog;
     document.querySelector("#catalogFooter").textContent = state.publicCatalog
       ? (ready.size ? "仅标记为可安装的插件提供下载；安装由景初确认。" : "公开目录仅供浏览，未发布安装包。")
       : "网页仅唤起景初，安装前仍需在应用内确认。";
