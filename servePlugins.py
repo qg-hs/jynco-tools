@@ -186,8 +186,9 @@ class CatalogHandler(BaseHTTPRequestHandler):
         port = self.server.server_port
         if self.headers.get("Host") not in (f"127.0.0.1:{port}", f"localhost:{port}"):
             return self.error(403, "只支持本机访问")
-        if self.path in assets:
-            asset, media = assets[self.path]
+        assetPath = self.path.partition("?")[0]
+        if assetPath in assets:
+            asset, media = assets[assetPath]
             return self.reply(200, (root / "web" / asset).read_bytes(), media)
         if self.path not in catalogPaths and not re.fullmatch(r"/packages/[0-9]+/[a-f0-9]{64}/[^/?#]+", self.path):
             return self.error(404, "找不到资源")

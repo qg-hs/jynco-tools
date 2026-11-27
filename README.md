@@ -9,6 +9,11 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 `--publish-package <ID>` 显式列出（可重复），未指定的包不会生成公开链接。提交前审查快照和本次引用的安装包，
 确认授权覆盖包的具体版本，不要提交市场令牌、原始清单或隔离文件。
 
+公开功能说明维护在 `pages/summaries.json`。可用 `--source-dir` 指向临时同步目录，不必覆盖本地目录。
+使用 `python3 -B updatePlugins.py --output <目录> --cache-covers` 可下载封面并生成本地索引。
+仅对已获公开授权的封面使用 `--cover-index`：索引为插件 ID 到 `<sha256>.<扩展名>` 的映射，图片放在索引同级的
+`coverFiles` 目录。快照只收录本地图片路径，不含签名网址。没有市场封面时，页面标明使用分类配图。
+
 `python3 -B exportCatalog.py --build-pages _site` 可生成本地预览产物（要求 `_site` 不存在）。构建会复核引用包的 SHA-256。
 撤下下载时，从快照移除相应包链接并重新部署；已进入公开 Git 历史或被下载的副本不会因此收回。
 

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="浏览和搜索景初插件目录。">
   <title>景初 · 插件工坊</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./catalog.js"></script>
+  <link rel="stylesheet" href="./styles.css?r=details">
+  <script type="module" src="./catalog.js?r=details"></script>
 </head>
 <body>
   <header class="topBar">
@@ -69,7 +69,14 @@
   <footer class="shell siteFooter"><span>景初 · 插件工坊</span><span id="catalogFooter"></span></footer>
   <dialog id="details" class="details" aria-labelledby="detailTitle">
     <div class="detailHeader"><div><p id="detailType" class="eyebrow"></p><h2 id="detailTitle"></h2></div><button id="closeDetail" class="iconButton" type="button" aria-label="关闭详情">×</button></div>
-    <p id="detailMeta" class="detailMeta"></p>
+    <div id="detailCover" class="detailCover"></div>
+    <dl class="detailMeta">
+      <div><dt>版本</dt><dd id="detailVersion"></dd></div>
+      <div><dt>提供者</dt><dd id="detailSupplier"></dd></div>
+      <div><dt>插件标识</dt><dd id="detailIdentifier"></dd></div>
+      <div><dt>安装状态</dt><dd id="detailStatus"></dd></div>
+    </dl>
+    <h3 class="detailSection">功能说明</h3>
     <p id="detailDescription" class="detailDescription"></p>
     <p id="detailHint" class="detailHint" role="status"></p>
     <div id="detailActions" class="detailActions"></div>

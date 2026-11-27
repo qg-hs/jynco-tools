@@ -7,7 +7,10 @@
       "name": "剧本分集编辑器",
       "identifier": "extscriptEpisodes",
       "version": "0.2.0",
-      "supplier": "境界"
+      "supplier": "境界",
+      "description": "从 Markdown、TXT、PDF 或 DOCX 剧本中识别章节和集数，生成可点击的分集导航。",
+      "status": "legacy",
+      "coverPath": "covers/1957745832ff8aad4a4403f2bcceaf3b399f94890d937d6db709b85e7c23fb94.webp"
     },
     {
       "id": 195,
@@ -15,7 +18,10 @@
       "name": "3D导演台",
       "identifier": "director3dNode",
       "version": "2.0.1",
-      "supplier": "act"
+      "supplier": "act",
+      "description": "用文字搭建低模布景并预演人物动作、机位和运镜。这是 Toonflow 集成的旧版导演台。",
+      "status": "legacy",
+      "coverPath": "covers/96d3d991f062882dcbce469540fccf7f601ca8a65518b797a9d1d5c0cf8e23f3.png"
     },
     {
       "id": 188,
@@ -23,7 +29,10 @@
       "name": "提交记录",
       "identifier": "mediaHistoryNode",
       "version": "1.2.3",
-      "supplier": "nihao"
+      "supplier": "nihao",
+      "description": "在画布中查看模型供应商的任务提交记录。",
+      "status": "legacy",
+      "coverPath": "covers/7150dad405daa53dc996a7adf6fc9c28afa2073e421840b72f773c167a9eb9fe.png"
     },
     {
       "id": 185,
@@ -31,7 +40,10 @@
       "name": "JinMing · 本地配音",
       "identifier": "jinmingAudioNode",
       "version": "1.1.5",
-      "supplier": "诸葛烤鱼"
+      "supplier": "诸葛烤鱼",
+      "description": "生成角色配音，并在本地试听、裁剪、静音或替换选定的音频片段。",
+      "status": "legacy",
+      "coverPath": "covers/aabc66da07cafe2a8aa9158e6dbf532d4b2c3f819a2e40c1e9f7b51ae9a4f996.png"
     },
     {
       "id": 184,
@@ -39,7 +51,10 @@
       "name": "JinMing · 本地生图",
       "identifier": "jinmingImageNode",
       "version": "1.1.5",
-      "supplier": "诸葛烤鱼"
+      "supplier": "诸葛烤鱼",
+      "description": "连接本地 ComfyUI，使用预设、LoRA、分阶段采样和超分工作流生成图像。",
+      "status": "legacy",
+      "coverPath": "covers/aabc66da07cafe2a8aa9158e6dbf532d4b2c3f819a2e40c1e9f7b51ae9a4f996.png"
     },
     {
       "id": 183,
@@ -47,7 +62,10 @@
       "name": "JinMing · 导演链",
       "identifier": "jinmingVideoNode",
       "version": "1.1.5",
-      "supplier": "诸葛烤鱼"
+      "supplier": "诸葛烤鱼",
+      "description": "将参考素材交给 H3 Ref2VA 生成视频，可选择文戏或动作戏流程并下载结果。",
+      "status": "legacy",
+      "coverPath": "covers/aabc66da07cafe2a8aa9158e6dbf532d4b2c3f819a2e40c1e9f7b51ae9a4f996.png"
     },
     {
       "id": 165,
@@ -55,7 +73,10 @@
       "name": "视频尾帧/视频结尾参考",
       "identifier": "wlqshipin",
       "version": "1.0.1",
-      "supplier": "伍六柒"
+      "supplier": "伍六柒",
+      "description": "从上游视频取出最后一帧或最后三秒。只有下游模型支持视频参考时，才传递尾段视频。",
+      "status": "legacy",
+      "coverPath": "covers/ab19b7f4803cfc3b799215fa2f1a0e6f92bdb8837244fdf0faa39dde7a46f9c3.webp"
     },
     {
       "id": 160,
@@ -63,7 +84,9 @@
       "name": "ComfyUI 本地工作流",
       "identifier": "本地comfyui视频生成",
       "version": "0.12.12",
-      "supplier": "Manisen"
+      "supplier": "Manisen",
+      "description": "在画布中运行本地或局域网 ComfyUI 工作流，可连接参考素材并调参，输出取决于已安装的工作流和模型。",
+      "status": "legacy"
     },
     {
       "id": 158,
@@ -71,7 +94,10 @@
       "name": "人脸遮挡",
       "identifier": "faceShieldNode",
       "version": "1.4.0",
-      "supplier": "likexf"
+      "supplier": "likexf",
+      "description": "在画布中对画面中的人脸进行遮挡处理。",
+      "status": "legacy",
+      "coverPath": "covers/03cfc26c076380a4a27446e7d5743825775825df18723eb40da7bb5dd929036e.png"
     },
     {
       "id": 141,
@@ -79,7 +105,10 @@
       "name": "合并导出视频",
       "identifier": "shanmaoMergeExport",
       "version": "1.3.4",
-      "supplier": "山猫"
+      "supplier": "山猫",
+      "description": "按顺序把选中的视频片段导出为一个 MP4；参数一致时可直接拼接，无需重新编码。",
+      "status": "legacy",
+      "coverPath": "covers/c5177df842e6e5b424a1ceb9cba9ce62838c9678328db4f373569e65d7a4ee99.png"
     },
     {
       "id": 140,
@@ -87,7 +116,10 @@
       "name": "批量生成",
       "identifier": "shanmaoBatchGenerate",
       "version": "1.0.11",
-      "supplier": "山猫"
+      "supplier": "山猫",
+      "description": "批量提交画布上的文本、图片、音频或视频任务，支持依赖顺序和筛选尚未生成的节点。",
+      "status": "legacy",
+      "coverPath": "covers/287400753e99fde22c040c0a3ac9e018361618fd3ef27e24d891761c2f42c1d8.png"
     },
     {
       "id": 113,
@@ -95,7 +127,10 @@
       "name": "换装捏人",
       "identifier": "characterStylingNode",
       "version": "1.7.1",
-      "supplier": "act"
+      "supplier": "act",
+      "description": "组合人物、服装和姿势，支持上游参考图、随机搭配和姿势白模，再交给图像模型生成结果。",
+      "status": "legacy",
+      "coverPath": "covers/7c45815ccb44b97fbfb93705301b0e8fa38f848397c0a2c861b0c27c743e980d.jpg"
     },
     {
       "id": 110,
@@ -103,7 +138,10 @@
       "name": "便利贴",
       "identifier": "stickyNote",
       "version": "1.3.2",
-      "supplier": "还有点害羞"
+      "supplier": "还有点害羞",
+      "description": "在画布中放置可编辑的彩色便签，用颜色区分审阅状态；便签不参与生成任务。",
+      "status": "legacy",
+      "coverPath": "covers/8f3f455c548eedce04c426abf520000077e1138c5d45fd93e4367d381412405c.png"
     },
     {
       "id": 109,
@@ -111,7 +149,10 @@
       "name": "段落拆分",
       "identifier": "textSplit",
       "version": "1.3.3",
-      "supplier": "还有点害羞"
+      "supplier": "还有点害羞",
+      "description": "预览 Markdown 的段落切分结果，再把长文拆成多个可独立连线的文本节点。",
+      "status": "legacy",
+      "coverPath": "covers/c8dff61b983d7bbffcad11c6676e70cc2239b80fcf3a52f153a306b89fb7ae58.png"
     },
     {
       "id": 108,
@@ -119,7 +160,10 @@
       "name": "批量连线",
       "identifier": "batchConnect",
       "version": "1.6.3",
-      "supplier": "还有点害羞"
+      "supplier": "还有点害羞",
+      "description": "批量连接左右两列节点，支持一对一、一对多和多对一，并跳过端口类型不匹配的组合。",
+      "status": "legacy",
+      "coverPath": "covers/7c0271493d775b787f10d1968167f38e0e7fb0492debd29c08b9513db7bd4a10.png"
     },
     {
       "id": 107,
@@ -127,7 +171,10 @@
       "name": "批量下载",
       "identifier": "batchDownload",
       "version": "1.4.0",
-      "supplier": "还有点害羞"
+      "supplier": "还有点害羞",
+      "description": "汇总当前画布的图片、音频和视频产出，去掉重复文件后按需批量导出。",
+      "status": "legacy",
+      "coverPath": "covers/ba4f9f05896170508315a58cf357c3e92c7fccf5499f273664ecd4d8e9b3144e.png"
     },
     {
       "id": 106,
@@ -135,7 +182,10 @@
       "name": "批量执行",
       "identifier": "batchRun",
       "version": "1.2.3",
-      "supplier": "还有点害羞"
+      "supplier": "还有点害羞",
+      "description": "按选中节点之间的依赖分层提交任务，同一层可并行、后续层等待上游完成。",
+      "status": "legacy",
+      "coverPath": "covers/456b2a74e392e828c3a01709c66acee56b05286d86d62e29c462468d482ddb0a.png"
     },
     {
       "id": 62,
@@ -143,7 +193,10 @@
       "name": "深度动作捕捉",
       "identifier": "depthCaptureNode",
       "version": "1.1.1",
-      "supplier": "啦啦啦啦啦"
+      "supplier": "啦啦啦啦啦",
+      "description": "从实拍视频生成逐帧深度画面，保留动作、走位和空间关系，去除人物外观和颜色。",
+      "status": "unverified",
+      "coverPath": "covers/bce39a2421acd26a16b8b13e79011b7c20e094f006a6a74fd02022564c24dd3a.webp"
     },
     {
       "id": 32,
@@ -151,7 +204,45 @@
       "name": "剪辑台Pro",
       "identifier": "webEpisodeEditorProNode",
       "version": "0.2.87",
-      "supplier": "左天"
+      "supplier": "左天",
+      "description": "面向视频剪辑的多轨时间线，管理素材、音频、字幕与效果，并预览和规划导出。",
+      "status": "unverified",
+      "coverPath": "covers/e51612171c03f17695c2c224daccc4aed6410f1c45ef0ab58e4118405b8a681e.webp"
+    },
+    {
+      "id": 206,
+      "type": "skill",
+      "name": "短剧助手",
+      "identifier": "djzs",
+      "version": "1.6.0",
+      "supplier": "TYZK",
+      "description": "覆盖短剧从创意或剧本到分镜、素材、音色、提示词、生成验收和剪辑交付的流程。",
+      "status": "ready",
+      "coverPath": "covers/eb18d8514d3abdf8f69edaefdb515cca7e8b3b0e7166ee2c0cfb633178824488.webp",
+      "packagePath": "/packages/206/222b718023450f60af6e986de632ce4be191ad40fe6bc718ca1b969ca3f31f33/djzs.zip"
+    },
+    {
+      "id": 205,
+      "type": "skill",
+      "name": "h3-duanju-director",
+      "identifier": "director",
+      "version": "1.2.4",
+      "supplier": "大大怪",
+      "description": "将短剧剧本整理成角色、场景和道具设计，再生成子镜表、光位方案与 H3 视频提示词。",
+      "status": "ready",
+      "coverPath": "covers/ad78c3650705baaa5067f09f414d8521535a9bf4a56cfaa49db4d8fde10fa97e.webp",
+      "packagePath": "/packages/205/6ac6835b61deb0d5242944dda01b73abd5a358e17423b527e2bde4f7188120fe/h3-duanju-director.zip"
+    },
+    {
+      "id": 201,
+      "type": "skill",
+      "name": "漫剧一体化生成",
+      "identifier": "从灵感、剧本，到分镜与视频提示词",
+      "version": "0.0.1",
+      "supplier": "kikiki",
+      "description": "支持单条台词、镜头或提示词修改，也覆盖漫剧项目的剧本、资产、分镜、生成提示词和后期声音。",
+      "status": "ready",
+      "packagePath": "/packages/201/0297a9383711c3ec47265ab0634f197c745ebc6cf7b8d230f026db064d610084/script-writing-studio-optimized.zip"
     },
     {
       "id": 199,
@@ -160,18 +251,10 @@
       "identifier": "shotReviewWorkflow",
       "version": "1.0.0",
       "supplier": "123",
+      "description": "根据规格、画面连续性和台词逐镜审片，定位需要返工的片段并给出针对性修改建议。",
       "status": "ready",
+      "coverPath": "covers/d2bff8bafc44312aa4fe02235bbb4874afbc8b69908b5ce452894f178faa48ee.webp",
       "packagePath": "/packages/199/b2f50c807931bd6850103356a7f4efeffe109999733899be43a883798a3eb774/shotReviewWorkflow.zip"
-    },
-    {
-      "id": 196,
-      "type": "skill",
-      "name": "h3-duanju-director",
-      "identifier": "director",
-      "version": "1.0.1",
-      "supplier": "大大怪",
-      "status": "ready",
-      "packagePath": "/packages/196/547fe43d2037ab5dcefbcd85de6b7eea1bceff9054576d9a40c265b3577a58e1/h3-duanju-director.zip"
     },
     {
       "id": 161,
@@ -180,18 +263,10 @@
       "identifier": "leos-six-department-directing-team-skill-v1",
       "version": "1.0.0",
       "supplier": "mayh",
+      "description": "按导演、表演、摄影和场记等角色协作审查叙事视频，产出分场设计、提示词和连续性记录。",
       "status": "ready",
+      "coverPath": "covers/3cc8f4abe490f83353213ecee4e78188152a250c20f9e4272312fa6bc712688b.webp",
       "packagePath": "/packages/161/49acd16b6a55b38d64b74622769401189c0d8a358ff4c5f667f4efa1b90b79bc/leos-six-department-directing-team-skill-v1.zip"
-    },
-    {
-      "id": 155,
-      "type": "skill",
-      "name": "短剧助手",
-      "identifier": "djzs",
-      "version": "1.4.0",
-      "supplier": "TYZK",
-      "status": "ready",
-      "packagePath": "/packages/155/0f8c7652bb46f3f8d75b9ae0ce039eae437956388fa1e7d75144a0e894a3c509/djzs.zip"
     },
     {
       "id": 146,
@@ -200,7 +275,9 @@
       "identifier": "manjulaoliskill",
       "version": "1.0.1",
       "supplier": "SpikeLee",
+      "description": "用一个总控技能组织多种短剧制作模块，按任务调度剧本、分镜、素材和生成检查。",
       "status": "ready",
+      "coverPath": "covers/a46f21c659d29f5817e78dc42289f96653acc2bfeb108644e49fd1fbd3f46341.webp",
       "packagePath": "/packages/146/3ad6938dd3a5a085ae0c169ca51a16cd7b0251b3c76c8fae3b5083adfac2d369/manju-laoli-skill-main.zip"
     },
     {
@@ -210,7 +287,9 @@
       "identifier": "higgsfieldMovie",
       "version": "1.0.0",
       "supplier": "dreamake8739",
+      "description": "将故事或单个镜头拆解为视频提示词，结合风格、情绪、光影和取景调整生成效果。",
       "status": "ready",
+      "coverPath": "covers/a1bff41dce6667a7eb50984a115dafe545d44dcdbdd8033d599be98ffc8ec0fe.webp",
       "packagePath": "/packages/121/ed47573048d1db08aa9edf2ea85c4747dd516bade69c492b785b90758a101db8/cinematic-director-zh.zip"
     },
     {
@@ -220,7 +299,9 @@
       "identifier": "impactframestudio",
       "version": "1.0.0",
       "supplier": "赫斯提亚",
+      "description": "按自然语言指定的时间点设计冲击帧，为视频后期增加瞬间的视觉强化效果。",
       "status": "ready",
+      "coverPath": "covers/c55ae95e05e6ec5512aa89913a3a14f87bb51883d9760cb6841d7a5349a75655.webp",
       "packagePath": "/packages/111/e80f259574ec952ba6ae2c814906b5f9cb06f2f0028c711095923123551f3e5a/impact-frame-studio.zip"
     },
     {
@@ -229,7 +310,10 @@
       "name": "专业级写剧分镜适配",
       "identifier": "fuyaovip",
       "version": "1.0.0",
-      "supplier": "newday"
+      "supplier": "newday",
+      "description": "支持从项目大纲扩展完整剧本、诊断叙事问题、精修对白，并整理角色、场景和道具资料。",
+      "status": "unverified",
+      "coverPath": "covers/9bd2aa7374db1bd886ec146f3cdccf6a5501d44df4ae7f6cedcc8f4c7fdf5c78.webp"
     },
     {
       "id": 82,
@@ -237,7 +321,10 @@
       "name": "sd-qc-engine",
       "identifier": "zj",
       "version": "1.0.0",
-      "supplier": "llo3366"
+      "supplier": "llo3366",
+      "description": "面向成片验收，记录镜头连续性和剪辑问题，整理声音、音乐及交付检查清单。",
+      "status": "unverified",
+      "coverPath": "covers/32d071d69009d602da9a842cc18b2b6f6c06a8f81057ddeaee879bb130d20444.webp"
     },
     {
       "id": 81,
@@ -245,7 +332,10 @@
       "name": "sd-storyboard-engine",
       "identifier": "ss",
       "version": "1.0.0",
-      "supplier": "llo3366"
+      "supplier": "llo3366",
+      "description": "为对话和日常情节组织分镜、故事板格与镜头衔接，辅助制定运镜方案。",
+      "status": "unverified",
+      "coverPath": "covers/3ffd7e96ec9c62d7875dac9a178ccf2911fb8ded8feae3b580a5a89c71e6e535.webp"
     },
     {
       "id": 80,
@@ -253,7 +343,10 @@
       "name": "sd-feed-engine",
       "identifier": "sc",
       "version": "1.0.0",
-      "supplier": "llo3366"
+      "supplier": "llo3366",
+      "description": "将镜头计划整理成生成输入，检查素材映射、角色参考和多段视频之间的衔接。",
+      "status": "unverified",
+      "coverPath": "covers/1894fcb9526b45214eaa17252971051162ba26351261785779668bef82df0854.webp"
     },
     {
       "id": 79,
@@ -261,7 +354,10 @@
       "name": "sd-script-engine",
       "identifier": "jb",
       "version": "1.0.0",
-      "supplier": "llo3366"
+      "supplier": "llo3366",
+      "description": "把创意或小说发展为剧本，支持多阶段写作、对白诊断和既有剧本润色。",
+      "status": "unverified",
+      "coverPath": "covers/3d1c136abfdc4b88a6e591ec4afb9c8cc725e5032466822810fb1f94c7793532.webp"
     },
     {
       "id": 78,
@@ -269,7 +365,10 @@
       "name": "sd-asset-engine",
       "identifier": "ll",
       "version": "1.0.0",
-      "supplier": "llo3366"
+      "supplier": "llo3366",
+      "description": "维护角色、场景和道具清单，规划素材形态并记录镜头间需要保持一致的内容。",
+      "status": "unverified",
+      "coverPath": "covers/003f471285e54e808c391ef6d12f52d117e53a0c5bd49cb1262b1b6a5b5f2273.webp"
     },
     {
       "id": 77,
@@ -277,7 +376,10 @@
       "name": "NGGAIGC",
       "identifier": "nggaigc",
       "version": "1.1.47",
-      "supplier": "cheng"
+      "supplier": "cheng",
+      "description": "用于浏览和运行 NGGAIGC 上已发布的工作流，也可查看连接状态、任务记录与积分信息。",
+      "status": "unverified",
+      "coverPath": "covers/c8e17dfc2767d30422b5bce771d48b2082250b1ec7dbf1bf03ac914bad8685e3.webp"
     },
     {
       "id": 72,
@@ -285,7 +387,10 @@
       "name": "MiniMax H3 提示词写作技能包",
       "identifier": "mp",
       "version": "1.0.0",
-      "supplier": "wyz"
+      "supplier": "wyz",
+      "description": "面向 MiniMax H3 的视频提示词写作指南，帮助把分镜信息整理为模型输入。",
+      "status": "unverified",
+      "coverPath": "covers/e5f53fbf04ea7b6e718e28dd3479c36bce9bd549f808dd84f588cdb28d79f56f.webp"
     },
     {
       "id": 69,
@@ -293,7 +398,10 @@
       "name": "抖音红果爆款短剧工业化编剧超级系统",
       "identifier": "shortdramafactory",
       "version": "10.0.0",
-      "supplier": "不吃李子"
+      "supplier": "不吃李子",
+      "description": "面向抖音和红果的短剧剧本扩写，支持多种时长和叙述形式，不负责分镜或视频制作。",
+      "status": "unverified",
+      "coverPath": "covers/991ae5b583afb154fc21033a9ecf988c53d5b235b681108d525b3be287ebb3c9.webp"
     },
     {
       "id": 60,
@@ -301,7 +409,10 @@
       "name": "Toonflow v1.1.8 旧版短剧生产工作流",
       "identifier": "v118workflow",
       "version": "1.0.0",
-      "supplier": "Toonflow"
+      "supplier": "Toonflow",
+      "description": "Toonflow v1.1.8 的短剧生产流程说明，用于在 Agent 对话中调用旧版制作流程。",
+      "status": "unverified",
+      "coverPath": "covers/034f464a3d91bfe97dc182f735649e115ffe8356675b3994d29b89c2566a6909.webp"
     },
     {
       "id": 54,
@@ -309,7 +420,10 @@
       "name": "达人带货视频",
       "identifier": "kocvideo",
       "version": "1.0.0",
-      "supplier": "FF"
+      "supplier": "FF",
+      "description": "规划带货、测评或用户实测类短视频，覆盖人物设定、开场、口播分镜以及视频输出。",
+      "status": "unverified",
+      "coverPath": "covers/17c1c6ba1d7b3bf6f7912c957612f9f817abadcfaf69f4168165243f1f83c297.webp"
     },
     {
       "id": 46,
@@ -317,7 +431,10 @@
       "name": "minimaxh3",
       "identifier": "minimaxh3PromptWritingOptimizationInspection",
       "version": "1.0.0",
-      "supplier": "一人一马"
+      "supplier": "一人一马",
+      "description": "从零起草或改写 MiniMax H3 视频提示词，并针对分镜和参考素材做结构检查。",
+      "status": "unverified",
+      "coverPath": "covers/f0bf501a5891840395a4bf41e5b9a22fd0d29033a93487393650c5442b786d50.webp"
     },
     {
       "id": 40,
@@ -325,7 +442,10 @@
       "name": "舌尖美食-美学短片",
       "identifier": "foodAestheticShortFilm",
       "version": "1.1.2",
-      "supplier": "卢卡斯"
+      "supplier": "卢卡斯",
+      "description": "面向美食题材的美学短片创作。上游未提供具体流程说明。",
+      "status": "unverified",
+      "coverPath": "covers/53d495c668d149593b8dc27369cb7aa4b6b083a805125dc15da78fc12edc135d.webp"
     },
     {
       "id": 39,
@@ -333,7 +453,21 @@
       "name": "拟人动物典当回收类的营销 AI 漫剧技能",
       "identifier": "toonflowLuxuryPawnRecoveryComicDrama",
       "version": "1.0.0",
-      "supplier": "azrael"
+      "supplier": "azrael",
+      "description": "将回收或典当主题整理成拟人动物短剧，规划角色、场景、分镜与图生视频提示词。",
+      "status": "unverified",
+      "coverPath": "covers/5e53267380a85806bf7f45532ba0bf1bbac8346a63e591847a006222d618475d.webp"
+    },
+    {
+      "id": 198,
+      "type": "tool",
+      "name": "视频自动审片",
+      "identifier": "shotReview",
+      "version": "1.0.0",
+      "supplier": "123",
+      "description": "用 FFmpeg 检查视频规格、音量并提取预览帧，结合语音转写和画面核查辅助审片。",
+      "status": "legacy",
+      "coverPath": "covers/42f9fc151062c4827c08ee6543ca611e0db9507b291f04073f43576e49b7ead4.webp"
     },
     {
       "id": 179,
@@ -341,7 +475,10 @@
       "name": "APIPATH 本地素材发布",
       "identifier": "apipathPublicMedia",
       "version": "1.0.0",
-      "supplier": "a1547818311"
+      "supplier": "a1547818311",
+      "description": "将当前生成任务使用的工作区媒体发布为临时 HTTPS 链接，便于外部服务读取引用素材。",
+      "status": "legacy",
+      "coverPath": "covers/383791d850660339265e9be5619bcfe9b5ca074ac2135785de3c082d065b1b42.webp"
     },
     {
       "id": 162,
@@ -349,7 +486,10 @@
       "name": "WorkBuddy 连接",
       "identifier": "workbuddyConnect",
       "version": "2.4.5",
-      "supplier": "Mingus"
+      "supplier": "Mingus",
+      "description": "连接 WorkBuddy 账户，为对话、图像生成和视频生成提供接入。",
+      "status": "legacy",
+      "coverPath": "covers/aad5939c37763d020857cafea1a93d77c1b006c3512c447450398e8a73cd4e74.webp"
     },
     {
       "id": 157,
@@ -357,7 +497,10 @@
       "name": "人脸遮挡",
       "identifier": "faceShield",
       "version": "1.4.0",
-      "supplier": "likexf"
+      "supplier": "likexf",
+      "description": "批量处理工作区图片的人脸区域，可使用网格、马赛克、模糊等遮挡方式。",
+      "status": "legacy",
+      "coverPath": "covers/7ae1f5968b171c8a64cf2bbc08eada8bb0a5e6490242a47fc179fe5ac2d49b28.webp"
     },
     {
       "id": 142,
@@ -365,7 +508,10 @@
       "name": "视频AI超分",
       "identifier": "videoUpscale",
       "version": "1.7.0",
-      "supplier": "天宫动漫"
+      "supplier": "天宫动漫",
+      "description": "将工作区视频提交到 PIX 超分服务，等待任务完成后下载增强视频并写回工作区。",
+      "status": "legacy",
+      "coverPath": "covers/f9742fc5350e8f94c85bb465db2a74b749a6aee7430646bf4eccf39d80db2388.webp"
     },
     {
       "id": 76,
@@ -373,7 +519,10 @@
       "name": "导演之眼 · 提示词润色",
       "identifier": "composeCinematicPrompt",
       "version": "1.2.0",
-      "supplier": "aiwoqv"
+      "supplier": "aiwoqv",
+      "description": "把短句扩写为包含取景、光线和运镜的中英双语提示词，支持逐镜输出和估算时长。",
+      "status": "unverified",
+      "coverPath": "covers/a34eadaa864bbd6488a59e91a93aea2f65517a26f961865811a78e75e3787f4d.webp"
     },
     {
       "id": 74,
@@ -381,7 +530,10 @@
       "name": "文件删除增强",
       "identifier": "deleteTool",
       "version": "1.3.1",
-      "supplier": "土豆"
+      "supplier": "土豆",
+      "description": "为 Agent 提供带确认步骤的工作区文件回收功能，可列出待处理文件并保留恢复路径。",
+      "status": "unverified",
+      "coverPath": "covers/751e2f942d4da9d5e747e661397b8b6988caff197431ee4ef05a2096ef53f7ff.webp"
     },
     {
       "id": 50,
@@ -389,7 +541,10 @@
       "name": "小说转换器",
       "identifier": "novelToTxt",
       "version": "1.3.0",
-      "supplier": "junkcode"
+      "supplier": "junkcode",
+      "description": "将 EPUB、DOCX、PDF 等电子书转为 TXT 或 Markdown，可合并输出或按章节拆分。",
+      "status": "unverified",
+      "coverPath": "covers/8f09bc09d96a3bec59fe616473320ec962e5314db43eb3695bb7adec4fa44a8d.webp"
     },
     {
       "id": 31,
@@ -397,7 +552,10 @@
       "name": "视频拼接",
       "identifier": "videoComposer",
       "version": "4.5.1",
-      "supplier": "左天"
+      "supplier": "左天",
+      "description": "使用本机 FFmpeg 裁剪、拼接和混音工作区内的视频，支持顺序合成与时间线导出。",
+      "status": "unverified",
+      "coverPath": "covers/89dcbefb92777581e6558b67b0f5ce92668f38a87c4e6bd7e82bdaec43aa7040.webp"
     }
   ]
 }

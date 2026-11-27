@@ -1,5 +1,12 @@
 const labels = { node: "节点", tool: "工具", skill: "技能", ext: "文件扩展", agent: "团队", provider: "供应商" };
-const statusLabels = { ready: "可安装", legacy: "格式不兼容", unverified: "校验隔离", missing: "文件不可用" };
+const statusLabels = { ready: "可安装", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
+const publicHints = {
+  ready: "仅安装你信任的插件；景初会在安装前要求确认。",
+  legacy: "当前包使用 Toonflow 旧格式，需要用景初脚手架重新构建。",
+  unverified: "文件缺少可信的 SHA-256 或校验不一致，暂不开放下载。",
+  missing: "尚未取得可用的安装包。",
+  unpublished: "当前未公开此插件的安装包。",
+};
 const icons = {
   node: "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9",
   tool: "m14 7 3 3 4-4a6 6 0 0 1-7.5 7.7l-6 6a2 2 0 0 1-2.8-2.8l6-6A6 6 0 0 1 18 3.3L14 7Z",
@@ -39,6 +46,28 @@ function icon(type) {
   svg.append(path);
   box.append(svg);
   return box;
+}
+
+function cover(plugin) {
+  const type = plugin.type;
+  const artwork = element("div", "packageCover");
+  artwork.dataset.kind = type;
+  const caption = element("span", "coverCaption", (labels[type] || type) + " · 分类配图");
+  artwork.append(icon(type), caption);
+  if (/^covers\/[a-f0-9]{64}\.(?:png|jpg|webp|gif)$/.test(plugin.coverPath || "")) {
+    const img = element("img", "coverImage pending");
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("load", () => {
+      img.classList.remove("pending");
+      caption.textContent = "市场封面";
+    }, { once: true });
+    img.addEventListener("error", () => img.remove(), { once: true });
+    img.src = new URL("./" + plugin.coverPath, import.meta.url).href;
+    artwork.prepend(img);
+  }
+  return artwork;
 }
 
 function packageAddress(plugin) {
@@ -94,13 +123,16 @@ function appendPackageActions(actions, plugin, address) {
 
 function details(plugin) {
   const address = packageAddress(plugin);
+  const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
   document.querySelector("#detailType").textContent = labels[plugin.type] || plugin.type;
-  document.querySelector("#detailTitle").textContent = plugin.name;
-  document.querySelector("#detailMeta").textContent = [plugin.identifier, plugin.version && "v" + plugin.version.replace(/^v/i, ""), plugin.supplier].filter(Boolean).join("  ·  ");
+  document.querySelector("#detailTitle").textContent = plugin.name || plugin.identifier || "未命名插件";
+  document.querySelector("#detailCover").replaceChildren(cover(plugin));
+  document.querySelector("#detailVersion").textContent = plugin.version || "未提供";
+  document.querySelector("#detailSupplier").textContent = plugin.supplier || "未提供";
+  document.querySelector("#detailIdentifier").textContent = plugin.identifier || "未提供";
+  document.querySelector("#detailStatus").textContent = statusLabels[status] || statusLabels.unpublished;
   document.querySelector("#detailDescription").textContent = plugin.description || "暂无插件说明。";
-  document.querySelector("#detailHint").textContent = state.publicCatalog
-    ? (address ? "仅安装你信任的插件；景初会在安装前要求确认。" : "此插件仅供浏览，未提供可公开安装包。")
-    : (plugin.hint || "");
+  document.querySelector("#detailHint").textContent = state.publicCatalog ? publicHints[status] || publicHints.unpublished : plugin.hint || "";
   const actions = document.querySelector("#detailActions");
   actions.replaceChildren();
   appendPackageActions(actions, plugin, address);
@@ -109,16 +141,13 @@ function details(plugin) {
 
 function card(plugin) {
   const address = packageAddress(plugin);
+  const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
   const item = element("article", "card");
-  const top = element("div", "cardTop");
-  top.append(icon(plugin.type));
-  if (!state.publicCatalog || address) {
-    const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
-    const badge = element("span", "badge", statusLabels[status] || "文件不可用");
-    badge.dataset.status = status;
-    badge.title = plugin.hint || "";
-    top.append(badge);
-  }
+  const top = cover(plugin);
+  const badge = element("span", "badge", statusLabels[status] || statusLabels.unpublished);
+  badge.dataset.status = status;
+  badge.title = state.publicCatalog ? publicHints[status] || publicHints.unpublished : plugin.hint || "";
+  top.append(badge);
   const heading = element("h3", "", plugin.name || plugin.identifier || "未命名插件");
   const meta = [labels[plugin.type] || plugin.type, plugin.version && "v" + plugin.version.replace(/^v/i, ""), plugin.supplier].filter(Boolean).join("  ·  ");
   const actions = element("div", "cardActions");

@@ -240,6 +240,44 @@ def prepare_row(item, token):
     return row
 
 
+def cacheCovers(root, items):
+    folder = make_directory(root, "coverFiles")
+    indexPath = root / "coverIndex.json"
+    if indexPath.is_symlink():
+        raise ValueError("coverIndex.json 不能是符号链接")
+    extensions = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif"}
+    limit = 4 * 1024 * 1024
+
+    def fetch(item):
+        url = item.get("coverUrl")
+        if not url:
+            return None
+        try:
+            download_url(url)
+            request = Request(url, headers={"User-Agent": userAgent, "Accept": "image/*"})
+            with build_opener(DownloadRedirect()).open(request, timeout=15) as response:
+                ext = extensions.get(response.headers.get_content_type())
+                data = response.read(limit + 1) if ext else b""
+            if not data or len(data) > limit:
+                return None
+            filename = f"{sha256(data).hexdigest()}.{ext}"
+            path = folder / filename
+            try:
+                with path.open("xb") as output:
+                    output.write(data)
+            except FileExistsError:
+                if path.is_symlink() or not path.is_file() or sha256_file(path) != filename.split(".")[0]:
+                    return None
+            return str(item["id"]), filename
+        except (URLError, OSError, ValueError):
+            return None
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        index = dict(result for result in pool.map(fetch, items.values()) if result)
+    indexPath.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"封面已缓存在本地：{len(index)} / {len(items)}（未含签名链接）")
+
+
 def refresh(root, token, items, pages):
     manifest = root / "plugins.json"
     if manifest.is_symlink():
@@ -342,6 +380,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog="令牌从脚本同目录的 toonflowToken.txt 读取。")
     parser.add_argument("--output", type=Path, default=scriptDirectory, help="文件及 plugins.json 的目录，默认脚本所在目录")
     parser.add_argument("--list-only", action="store_true", help="只读取列表和打印数量，不下载或改文件")
+    parser.add_argument("--cache-covers", action="store_true", help="同时下载封面到输出目录，不保存签名链接")
     args = parser.parse_args()
     try:
         token = read_token()
@@ -355,7 +394,10 @@ def main():
             return 0
         root = args.output.expanduser().resolve()
         root.mkdir(parents=True, exist_ok=True)
-        return refresh(root, token, items, pages)
+        result = refresh(root, token, items, pages)
+        if args.cache_covers:
+            cacheCovers(root, items)
+        return result
     except HTTPError as error:
         print(f"同步失败：HTTP {error.code}" + ("，请检查 toonflowToken.txt 中的令牌是否过期或有权限。" if error.code in (401, 403) else "。"), file=sys.stderr)
     except (URLError, TimeoutError, OSError) as error:
