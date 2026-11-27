@@ -134,13 +134,13 @@
     {
       "id": 109,
       "type": "node",
-      "name": "段落拆分",
-      "identifier": "textSplit",
-      "version": "1.3.3",
-      "supplier": "还有点害羞",
-      "description": "预览 Markdown 的段落切分结果，再把长文拆成多个可独立连线的文本节点。",
-      "status": "legacy",
-      "coverPath": "covers/c8dff61b983d7bbffcad11c6676e70cc2239b80fcf3a52f153a306b89fb7ae58.png"
+      "name": "段落拆分（景初版）",
+      "identifier": "paragraphSplitNode",
+      "version": "1.0.0",
+      "supplier": "qg-hs",
+      "description": "连接一个文本输出，预览后按空行拆分为可编辑、可连线的景初文本节点，保留围栏代码块内的空行。",
+      "status": "ready",
+      "packagePath": "/packages/109/cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273/paragraphSplitNode.umd.js"
     },
     {
       "id": 108,

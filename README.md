@@ -20,6 +20,8 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 发布时用 `--native-node 110=<输出目录>/canvasNote.umd.js` 替换原目录条目。这是独立实现，不迁移旧版便签数据。
 视频尾帧可用 `bash nodes/buildNode.sh nodes/videoTail <景初源码目录> <新的输出目录>` 构建，
 发布参数为 `--native-node 165=<输出目录>/tailImageNode.umd.js`。它接收一个工作区视频并输出 PNG，不导出尾段视频。
+段落拆分可用 `bash nodes/buildNode.sh nodes/paragraphSplit <景初源码目录> <新的输出目录>` 构建，
+发布参数为 `--native-node 109=<输出目录>/paragraphSplitNode.umd.js`。使用 `bun test nodes/paragraphSplit/tests` 运行拆分与排布测试。
 
 `python3 -B exportCatalog.py --build-pages _site` 可生成本地预览产物（要求 `_site` 不存在）。构建会复核引用包的 SHA-256。
 撤下下载时，从快照移除相应包链接并重新部署；已进入公开 Git 历史或被下载的副本不会因此收回。
