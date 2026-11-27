@@ -1,0 +1,389 @@
+{
+  "mode": "public",
+  "plugins": [
+    {
+      "id": 147,
+      "type": "ext",
+      "name": "剧本分集编辑器",
+      "identifier": "extscriptEpisodes",
+      "version": "0.2.0",
+      "supplier": "境界"
+    },
+    {
+      "id": 195,
+      "type": "node",
+      "name": "3D导演台",
+      "identifier": "director3dNode",
+      "version": "2.0.1",
+      "supplier": "act"
+    },
+    {
+      "id": 188,
+      "type": "node",
+      "name": "提交记录",
+      "identifier": "mediaHistoryNode",
+      "version": "1.2.3",
+      "supplier": "nihao"
+    },
+    {
+      "id": 185,
+      "type": "node",
+      "name": "JinMing · 本地配音",
+      "identifier": "jinmingAudioNode",
+      "version": "1.1.5",
+      "supplier": "诸葛烤鱼"
+    },
+    {
+      "id": 184,
+      "type": "node",
+      "name": "JinMing · 本地生图",
+      "identifier": "jinmingImageNode",
+      "version": "1.1.5",
+      "supplier": "诸葛烤鱼"
+    },
+    {
+      "id": 183,
+      "type": "node",
+      "name": "JinMing · 导演链",
+      "identifier": "jinmingVideoNode",
+      "version": "1.1.5",
+      "supplier": "诸葛烤鱼"
+    },
+    {
+      "id": 165,
+      "type": "node",
+      "name": "视频尾帧/视频结尾参考",
+      "identifier": "wlqshipin",
+      "version": "1.0.1",
+      "supplier": "伍六柒"
+    },
+    {
+      "id": 160,
+      "type": "node",
+      "name": "ComfyUI 本地工作流",
+      "identifier": "本地comfyui视频生成",
+      "version": "0.12.12",
+      "supplier": "Manisen"
+    },
+    {
+      "id": 158,
+      "type": "node",
+      "name": "人脸遮挡",
+      "identifier": "faceShieldNode",
+      "version": "1.4.0",
+      "supplier": "likexf"
+    },
+    {
+      "id": 141,
+      "type": "node",
+      "name": "合并导出视频",
+      "identifier": "shanmaoMergeExport",
+      "version": "1.3.4",
+      "supplier": "山猫"
+    },
+    {
+      "id": 140,
+      "type": "node",
+      "name": "批量生成",
+      "identifier": "shanmaoBatchGenerate",
+      "version": "1.0.11",
+      "supplier": "山猫"
+    },
+    {
+      "id": 113,
+      "type": "node",
+      "name": "换装捏人",
+      "identifier": "characterStylingNode",
+      "version": "1.7.1",
+      "supplier": "act"
+    },
+    {
+      "id": 110,
+      "type": "node",
+      "name": "便利贴",
+      "identifier": "stickyNote",
+      "version": "1.3.2",
+      "supplier": "还有点害羞"
+    },
+    {
+      "id": 109,
+      "type": "node",
+      "name": "段落拆分",
+      "identifier": "textSplit",
+      "version": "1.3.3",
+      "supplier": "还有点害羞"
+    },
+    {
+      "id": 108,
+      "type": "node",
+      "name": "批量连线",
+      "identifier": "batchConnect",
+      "version": "1.6.3",
+      "supplier": "还有点害羞"
+    },
+    {
+      "id": 107,
+      "type": "node",
+      "name": "批量下载",
+      "identifier": "batchDownload",
+      "version": "1.4.0",
+      "supplier": "还有点害羞"
+    },
+    {
+      "id": 106,
+      "type": "node",
+      "name": "批量执行",
+      "identifier": "batchRun",
+      "version": "1.2.3",
+      "supplier": "还有点害羞"
+    },
+    {
+      "id": 62,
+      "type": "node",
+      "name": "深度动作捕捉",
+      "identifier": "depthCaptureNode",
+      "version": "1.1.1",
+      "supplier": "啦啦啦啦啦"
+    },
+    {
+      "id": 32,
+      "type": "node",
+      "name": "剪辑台Pro",
+      "identifier": "webEpisodeEditorProNode",
+      "version": "0.2.87",
+      "supplier": "左天"
+    },
+    {
+      "id": 199,
+      "type": "skill",
+      "name": "短剧审片与返工工作流",
+      "identifier": "shotReviewWorkflow",
+      "version": "1.0.0",
+      "supplier": "123"
+    },
+    {
+      "id": 196,
+      "type": "skill",
+      "name": "h3-duanju-director",
+      "identifier": "director",
+      "version": "1.0.1",
+      "supplier": "大大怪"
+    },
+    {
+      "id": 161,
+      "type": "skill",
+      "name": "六部门导演组",
+      "identifier": "leos-six-department-directing-team-skill-v1",
+      "version": "1.0.0",
+      "supplier": "mayh"
+    },
+    {
+      "id": 155,
+      "type": "skill",
+      "name": "短剧助手",
+      "identifier": "djzs",
+      "version": "1.4.0",
+      "supplier": "TYZK"
+    },
+    {
+      "id": 146,
+      "type": "skill",
+      "name": "manju-laoli-skill",
+      "identifier": "manjulaoliskill",
+      "version": "1.0.1",
+      "supplier": "SpikeLee"
+    },
+    {
+      "id": 121,
+      "type": "skill",
+      "name": "higgsfield电影大师",
+      "identifier": "higgsfieldMovie",
+      "version": "1.0.0",
+      "supplier": "dreamake8739"
+    },
+    {
+      "id": 111,
+      "type": "skill",
+      "name": "冲击帧工坊 · Impact Frame Studio",
+      "identifier": "impactframestudio",
+      "version": "1.0.0",
+      "supplier": "赫斯提亚"
+    },
+    {
+      "id": 83,
+      "type": "skill",
+      "name": "专业级写剧分镜适配",
+      "identifier": "fuyaovip",
+      "version": "1.0.0",
+      "supplier": "newday"
+    },
+    {
+      "id": 82,
+      "type": "skill",
+      "name": "sd-qc-engine",
+      "identifier": "zj",
+      "version": "1.0.0",
+      "supplier": "llo3366"
+    },
+    {
+      "id": 81,
+      "type": "skill",
+      "name": "sd-storyboard-engine",
+      "identifier": "ss",
+      "version": "1.0.0",
+      "supplier": "llo3366"
+    },
+    {
+      "id": 80,
+      "type": "skill",
+      "name": "sd-feed-engine",
+      "identifier": "sc",
+      "version": "1.0.0",
+      "supplier": "llo3366"
+    },
+    {
+      "id": 79,
+      "type": "skill",
+      "name": "sd-script-engine",
+      "identifier": "jb",
+      "version": "1.0.0",
+      "supplier": "llo3366"
+    },
+    {
+      "id": 78,
+      "type": "skill",
+      "name": "sd-asset-engine",
+      "identifier": "ll",
+      "version": "1.0.0",
+      "supplier": "llo3366"
+    },
+    {
+      "id": 77,
+      "type": "skill",
+      "name": "NGGAIGC",
+      "identifier": "nggaigc",
+      "version": "1.1.47",
+      "supplier": "cheng"
+    },
+    {
+      "id": 72,
+      "type": "skill",
+      "name": "MiniMax H3 提示词写作技能包",
+      "identifier": "mp",
+      "version": "1.0.0",
+      "supplier": "wyz"
+    },
+    {
+      "id": 69,
+      "type": "skill",
+      "name": "抖音红果爆款短剧工业化编剧超级系统",
+      "identifier": "shortdramafactory",
+      "version": "10.0.0",
+      "supplier": "不吃李子"
+    },
+    {
+      "id": 60,
+      "type": "skill",
+      "name": "Toonflow v1.1.8 旧版短剧生产工作流",
+      "identifier": "v118workflow",
+      "version": "1.0.0",
+      "supplier": "Toonflow"
+    },
+    {
+      "id": 54,
+      "type": "skill",
+      "name": "达人带货视频",
+      "identifier": "kocvideo",
+      "version": "1.0.0",
+      "supplier": "FF"
+    },
+    {
+      "id": 46,
+      "type": "skill",
+      "name": "minimaxh3",
+      "identifier": "minimaxh3PromptWritingOptimizationInspection",
+      "version": "1.0.0",
+      "supplier": "一人一马"
+    },
+    {
+      "id": 40,
+      "type": "skill",
+      "name": "舌尖美食-美学短片",
+      "identifier": "foodAestheticShortFilm",
+      "version": "1.1.2",
+      "supplier": "卢卡斯"
+    },
+    {
+      "id": 39,
+      "type": "skill",
+      "name": "拟人动物典当回收类的营销 AI 漫剧技能",
+      "identifier": "toonflowLuxuryPawnRecoveryComicDrama",
+      "version": "1.0.0",
+      "supplier": "azrael"
+    },
+    {
+      "id": 179,
+      "type": "tool",
+      "name": "APIPATH 本地素材发布",
+      "identifier": "apipathPublicMedia",
+      "version": "1.0.0",
+      "supplier": "a1547818311"
+    },
+    {
+      "id": 162,
+      "type": "tool",
+      "name": "WorkBuddy 连接",
+      "identifier": "workbuddyConnect",
+      "version": "2.4.5",
+      "supplier": "Mingus"
+    },
+    {
+      "id": 157,
+      "type": "tool",
+      "name": "人脸遮挡",
+      "identifier": "faceShield",
+      "version": "1.4.0",
+      "supplier": "likexf"
+    },
+    {
+      "id": 142,
+      "type": "tool",
+      "name": "视频AI超分",
+      "identifier": "videoUpscale",
+      "version": "1.7.0",
+      "supplier": "天宫动漫"
+    },
+    {
+      "id": 76,
+      "type": "tool",
+      "name": "导演之眼 · 提示词润色",
+      "identifier": "composeCinematicPrompt",
+      "version": "1.2.0",
+      "supplier": "aiwoqv"
+    },
+    {
+      "id": 74,
+      "type": "tool",
+      "name": "文件删除增强",
+      "identifier": "deleteTool",
+      "version": "1.3.1",
+      "supplier": "土豆"
+    },
+    {
+      "id": 50,
+      "type": "tool",
+      "name": "小说转换器",
+      "identifier": "novelToTxt",
+      "version": "1.3.0",
+      "supplier": "junkcode"
+    },
+    {
+      "id": 31,
+      "type": "tool",
+      "name": "视频拼接",
+      "identifier": "videoComposer",
+      "version": "4.5.1",
+      "supplier": "左天"
+    }
+  ]
+}

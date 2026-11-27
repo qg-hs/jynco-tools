@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+.env.*
+/toonflowToken.txt
+/plugins.json
+/ext/
+/node/
+/skill/
+/tool/
+/unverified/
+/_site/
