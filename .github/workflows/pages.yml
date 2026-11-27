@@ -27,10 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Stage public files
-        run: |
-          mkdir -p _site/api
-          cp web/index.html web/catalog.js web/styles.css _site/
-          cp pages/catalog.json _site/api/catalog.json
+        run: python3 -B exportCatalog.py --build-pages _site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site

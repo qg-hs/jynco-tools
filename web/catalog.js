@@ -41,52 +41,81 @@ function icon(type) {
   return box;
 }
 
-function installControl(plugin) {
-  const kind = plugin.type;
+function packageAddress(plugin) {
   const path = plugin.packagePath || "";
-  if (plugin.status !== "ready" || !Object.hasOwn(labels, kind) || !/^\/packages\/\d+\/[a-f0-9]{64}\/[^/?#]+$/.test(path)) {
-    const disabled = element("button", "installButton", "不可安装");
-    disabled.disabled = true;
-    disabled.title = plugin.hint || "";
-    return disabled;
+  const match = /^\/packages\/(\d+)\/[a-f0-9]{64}\/([^/?#]+)$/.exec(path);
+  if (plugin.status !== "ready" || !Object.hasOwn(labels, plugin.type) || match?.[1] !== String(plugin.id)) return null;
+  try {
+    const filename = decodeURIComponent(match[2]);
+    if (!filename || filename === "." || filename === ".." || /[\\/\u0000-\u001f\u007f]/.test(filename)) return null;
+    const base = new URL("./", import.meta.url);
+    const address = new URL("." + path, base);
+    if (address.origin !== base.origin || address.pathname !== base.pathname + path.slice(1)) return null;
+    return address;
+  } catch {
+    return null;
   }
-  const address = new URL(path, location.origin);
-  if (address.origin !== location.origin) throw new Error("安装链接无效");
+}
+
+function appendPackageActions(actions, plugin, address) {
+  if (!address) {
+    if (!state.publicCatalog) {
+      const disabled = element("button", "installButton", "不可安装");
+      disabled.disabled = true;
+      disabled.title = plugin.hint || "";
+      actions.append(disabled);
+    }
+    return;
+  }
+  const download = element("a", "detailsButton", "下载");
+  download.href = address.href;
+  download.download = "";
+  download.setAttribute("aria-label", "下载 " + plugin.name);
+
   const scheme = new URL("jynco://install");
-  scheme.searchParams.set("type", kind);
+  scheme.searchParams.set("type", plugin.type);
   scheme.searchParams.set("url", address.href);
   const link = element("a", "installButton", "＋ 安装到景初");
   link.href = scheme.href;
   link.setAttribute("aria-label", "安装 " + plugin.name + " 到景初");
   link.addEventListener("click", () => {
+    const message = "请在景初中确认安装。若未唤起，可先下载安装包，再在桌面端手动导入。";
+    if (link.closest("dialog")) {
+      document.querySelector("#detailHint").textContent = message;
+      return;
+    }
     notice.className = "launchNotice";
-    notice.textContent = "请在景初中确认安装。若未唤起，请先安装并打开景初桌面端，再回来点击。";
+    notice.textContent = message;
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => { notice.className = "srOnly"; notice.textContent = ""; }, 9000);
   });
-  return link;
+  actions.append(download, link);
 }
 
 function details(plugin) {
+  const address = packageAddress(plugin);
   document.querySelector("#detailType").textContent = labels[plugin.type] || plugin.type;
   document.querySelector("#detailTitle").textContent = plugin.name;
   document.querySelector("#detailMeta").textContent = [plugin.identifier, plugin.version && "v" + plugin.version.replace(/^v/i, ""), plugin.supplier].filter(Boolean).join("  ·  ");
-  document.querySelector("#detailDescription").textContent = plugin.description
-    || (state.publicCatalog ? "公开目录仅提供基础信息。" : "暂无插件说明。");
-  document.querySelector("#detailHint").textContent = plugin.hint || "";
+  document.querySelector("#detailDescription").textContent = plugin.description || "暂无插件说明。";
+  document.querySelector("#detailHint").textContent = state.publicCatalog
+    ? (address ? "仅安装你信任的插件；景初会在安装前要求确认。" : "此插件仅供浏览，未提供可公开安装包。")
+    : (plugin.hint || "");
   const actions = document.querySelector("#detailActions");
-  if (state.publicCatalog) actions.replaceChildren();
-  else actions.replaceChildren(installControl(plugin));
+  actions.replaceChildren();
+  appendPackageActions(actions, plugin, address);
   dialog.showModal();
 }
 
 function card(plugin) {
+  const address = packageAddress(plugin);
   const item = element("article", "card");
   const top = element("div", "cardTop");
   top.append(icon(plugin.type));
-  if (!state.publicCatalog) {
-    const badge = element("span", "badge", statusLabels[plugin.status] || "文件不可用");
-    badge.dataset.status = plugin.status;
+  if (!state.publicCatalog || address) {
+    const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
+    const badge = element("span", "badge", statusLabels[status] || "文件不可用");
+    badge.dataset.status = status;
     badge.title = plugin.hint || "";
     top.append(badge);
   }
@@ -98,7 +127,7 @@ function card(plugin) {
   button.setAttribute("aria-label", "查看 " + plugin.name + " 的详情");
   button.addEventListener("click", () => details(plugin));
   actions.append(button);
-  if (!state.publicCatalog) actions.append(installControl(plugin));
+  appendPackageActions(actions, plugin, address);
   item.append(top, heading);
   if (!state.publicCatalog || plugin.description) {
     item.append(element("p", "cardDescription", plugin.description || "暂无插件说明。"));
@@ -133,7 +162,7 @@ function drawCards() {
   const found = state.plugins.filter(plugin => {
     const searchable = [plugin.name, plugin.supplier, plugin.identifier, plugin.description].join(" ").toLocaleLowerCase();
     return (state.category === "all" || plugin.type === state.category)
-      && (state.publicCatalog || !check.checked || plugin.status === "ready") && terms.every(term => searchable.includes(term));
+      && (!check.checked || packageAddress(plugin)) && terms.every(term => searchable.includes(term));
   });
   result.textContent = "显示 " + found.length + " / " + state.plugins.length + " 个插件";
   grid.replaceChildren(...(found.length ? found.map(card) : [element("p", "empty", "没有匹配的插件。试试其他关键词，或清除筛选。")]));
@@ -150,14 +179,17 @@ async function load() {
     const { plugins, mode } = await response.json();
     if (!Array.isArray(plugins)) throw new Error("目录格式无效");
     state.publicCatalog = mode === "public";
+    const ready = new Set(plugins.filter(packageAddress));
     for (const item of document.querySelectorAll("[data-local-only]")) item.hidden = state.publicCatalog;
+    for (const item of document.querySelectorAll("[data-install-only]")) item.hidden = state.publicCatalog && !ready.size;
+    if (state.publicCatalog && !ready.size) check.checked = false;
     document.querySelector("#catalogMode").textContent = state.publicCatalog ? "公开目录" : "本地目录";
     document.querySelector("#catalogFooter").textContent = state.publicCatalog
-      ? "公开目录仅供浏览，不提供安装包。"
+      ? (ready.size ? "仅标记为可安装的插件提供下载；安装由景初确认。" : "公开目录仅供浏览，未发布安装包。")
       : "网页仅唤起景初，安装前仍需在应用内确认。";
-    state.plugins = plugins.sort((a, b) => Number(b.status === "ready") - Number(a.status === "ready") || b.id - a.id);
+    state.plugins = plugins.sort((a, b) => Number(ready.has(b)) - Number(ready.has(a)) || b.id - a.id);
     document.querySelector("#totalCount").textContent = state.plugins.length;
-    document.querySelector("#readyCount").textContent = state.plugins.filter(item => item.status === "ready").length;
+    document.querySelector("#readyCount").textContent = ready.size;
     document.querySelector("#isolatedCount").textContent = state.plugins.filter(item => item.status === "unverified").length;
     drawFilters();
   } catch {

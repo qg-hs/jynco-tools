@@ -29,7 +29,7 @@
         <p class="heroDescription">为你的画布、创作流程和 Agent 找到合适的插件。</p>
         <dl class="stats" aria-label="目录统计">
           <div><dt>收录插件</dt><dd id="totalCount">—</dd></div>
-          <div data-local-only hidden><dt>可发起安装</dt><dd id="readyCount">—</dd></div>
+          <div data-install-only hidden><dt>可下载和安装</dt><dd id="readyCount">—</dd></div>
           <div data-local-only hidden><dt>校验隔离</dt><dd id="isolatedCount">—</dd></div>
         </dl>
       </div>
@@ -58,7 +58,7 @@
       </div>
       <div class="filterBar">
         <div id="filters" class="filters" role="group" aria-label="插件类型"></div>
-        <label class="readyFilter" data-local-only hidden><input id="readyOnly" type="checkbox"> 仅看可安装</label>
+        <label class="readyFilter" data-install-only hidden><input id="readyOnly" type="checkbox"> 仅看可安装</label>
       </div>
       <div class="summaryBar"><span id="resultCount" role="status">正在读取插件目录…</span><button id="refresh" class="textButton" type="button">刷新目录</button></div>
       <div id="grid" class="grid" aria-busy="true"></div>
@@ -71,7 +71,7 @@
     <div class="detailHeader"><div><p id="detailType" class="eyebrow"></p><h2 id="detailTitle"></h2></div><button id="closeDetail" class="iconButton" type="button" aria-label="关闭详情">×</button></div>
     <p id="detailMeta" class="detailMeta"></p>
     <p id="detailDescription" class="detailDescription"></p>
-    <p id="detailHint" class="detailHint"></p>
+    <p id="detailHint" class="detailHint" role="status"></p>
     <div id="detailActions" class="detailActions"></div>
   </dialog>
 </body>

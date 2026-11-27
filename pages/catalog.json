@@ -159,7 +159,9 @@
       "name": "短剧审片与返工工作流",
       "identifier": "shotReviewWorkflow",
       "version": "1.0.0",
-      "supplier": "123"
+      "supplier": "123",
+      "status": "ready",
+      "packagePath": "/packages/199/b2f50c807931bd6850103356a7f4efeffe109999733899be43a883798a3eb774/shotReviewWorkflow.zip"
     },
     {
       "id": 196,
@@ -167,7 +169,9 @@
       "name": "h3-duanju-director",
       "identifier": "director",
       "version": "1.0.1",
-      "supplier": "大大怪"
+      "supplier": "大大怪",
+      "status": "ready",
+      "packagePath": "/packages/196/547fe43d2037ab5dcefbcd85de6b7eea1bceff9054576d9a40c265b3577a58e1/h3-duanju-director.zip"
     },
     {
       "id": 161,
@@ -175,7 +179,9 @@
       "name": "六部门导演组",
       "identifier": "leos-six-department-directing-team-skill-v1",
       "version": "1.0.0",
-      "supplier": "mayh"
+      "supplier": "mayh",
+      "status": "ready",
+      "packagePath": "/packages/161/49acd16b6a55b38d64b74622769401189c0d8a358ff4c5f667f4efa1b90b79bc/leos-six-department-directing-team-skill-v1.zip"
     },
     {
       "id": 155,
@@ -183,7 +189,9 @@
       "name": "短剧助手",
       "identifier": "djzs",
       "version": "1.4.0",
-      "supplier": "TYZK"
+      "supplier": "TYZK",
+      "status": "ready",
+      "packagePath": "/packages/155/0f8c7652bb46f3f8d75b9ae0ce039eae437956388fa1e7d75144a0e894a3c509/djzs.zip"
     },
     {
       "id": 146,
@@ -191,7 +199,9 @@
       "name": "manju-laoli-skill",
       "identifier": "manjulaoliskill",
       "version": "1.0.1",
-      "supplier": "SpikeLee"
+      "supplier": "SpikeLee",
+      "status": "ready",
+      "packagePath": "/packages/146/3ad6938dd3a5a085ae0c169ca51a16cd7b0251b3c76c8fae3b5083adfac2d369/manju-laoli-skill-main.zip"
     },
     {
       "id": 121,
@@ -199,7 +209,9 @@
       "name": "higgsfield电影大师",
       "identifier": "higgsfieldMovie",
       "version": "1.0.0",
-      "supplier": "dreamake8739"
+      "supplier": "dreamake8739",
+      "status": "ready",
+      "packagePath": "/packages/121/ed47573048d1db08aa9edf2ea85c4747dd516bade69c492b785b90758a101db8/cinematic-director-zh.zip"
     },
     {
       "id": 111,
@@ -207,7 +219,9 @@
       "name": "冲击帧工坊 · Impact Frame Studio",
       "identifier": "impactframestudio",
       "version": "1.0.0",
-      "supplier": "赫斯提亚"
+      "supplier": "赫斯提亚",
+      "status": "ready",
+      "packagePath": "/packages/111/e80f259574ec952ba6ae2c814906b5f9cb06f2f0028c711095923123551f3e5a/impact-frame-studio.zip"
     },
     {
       "id": 83,
