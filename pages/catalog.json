@@ -7,8 +7,8 @@
       "name": "3D导演台",
       "identifier": "director3dNode",
       "version": "",
-      "supplier": "景初",
-      "description": "景初内置的 3D 导演台，可用文字预演布景、动作和运镜，支持记录取景并导出画面。",
+      "supplier": "维景",
+      "description": "维景内置的 3D 导演台，可用文字预演布景、动作和运镜，支持记录取景并导出画面。",
       "status": "builtin"
     },
     {
@@ -58,15 +58,15 @@
     {
       "id": 165,
       "type": "node",
-      "name": "视频尾帧（景初版）",
+      "name": "视频尾帧（维景版）",
       "identifier": "tailImageNode",
       "version": "1.0.0",
       "supplier": "qg-hs",
-      "description": "接收景初画布上的工作区视频，提取最后一个可解码画面并输出 PNG。暂不导出尾段视频。",
-      "status": "ready",
-      "packagePath": "/packages/165/97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c/tailImageNode.umd.js",
-      "sha256": "97e8215fe7d10dfd88393263d819e63000e9453d747d9faf26a626c74ad9133c",
-      "sha256Source": "jynco-build"
+      "description": "接收维景画布上的工作区视频，提取最后一个可解码画面并输出 PNG。暂不导出尾段视频。",
+      "status": "build-only",
+      "packagePath": "/packages/165/73ce1b1d0cb365577f417eb15015a8d39c6c6e56407c7d7f743c9c40de67b237/tailImageNode.node.zip",
+      "sha256": "73ce1b1d0cb365577f417eb15015a8d39c6c6e56407c7d7f743c9c40de67b237",
+      "sha256Source": "vidora-build"
     },
     {
       "id": 160,
@@ -125,28 +125,28 @@
     {
       "id": 110,
       "type": "node",
-      "name": "便利贴（景初版）",
+      "name": "便利贴（维景版）",
       "identifier": "canvasNote",
       "version": "1.0.0",
       "supplier": "qg-hs",
-      "description": "在景初画布中记录备忘或审阅意见，有四种颜色可选，内容随画布保存，不参与生成。",
-      "status": "ready",
-      "packagePath": "/packages/110/17f587e3752238f4dccc5a65dc4d3f4854eb52bc60b6af6f8a089330c976cfa9/canvasNote.umd.js",
-      "sha256": "17f587e3752238f4dccc5a65dc4d3f4854eb52bc60b6af6f8a089330c976cfa9",
-      "sha256Source": "jynco-build"
+      "description": "在维景画布中记录备忘或审阅意见，有四种颜色可选，内容随画布保存，不参与生成。",
+      "status": "build-only",
+      "packagePath": "/packages/110/665f3c41b6a19555ee1d8ed4926f5310b09fbfe562cb9bdfa3230c6f781b48d5/canvasNote.node.zip",
+      "sha256": "665f3c41b6a19555ee1d8ed4926f5310b09fbfe562cb9bdfa3230c6f781b48d5",
+      "sha256Source": "vidora-build"
     },
     {
       "id": 109,
       "type": "node",
-      "name": "段落拆分（景初版）",
+      "name": "段落拆分（维景版）",
       "identifier": "paragraphSplitNode",
       "version": "1.0.0",
       "supplier": "qg-hs",
-      "description": "连接一个文本输出，预览后按空行拆分为可编辑、可连线的景初文本节点，保留围栏代码块内的空行。",
-      "status": "ready",
-      "packagePath": "/packages/109/cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273/paragraphSplitNode.umd.js",
-      "sha256": "cdba904a69c38fb9e3bccf050eab0c889788acab9b929b76404e710b13fbd273",
-      "sha256Source": "jynco-build"
+      "description": "连接一个文本输出，预览后按空行拆分为可编辑、可连线的维景文本节点，保留围栏代码块内的空行。",
+      "status": "build-only",
+      "packagePath": "/packages/109/bfe88e621c2cd722e27f2cf714dc7daab5faddba8d39b0dfcb86145d859661ca/paragraphSplitNode.node.zip",
+      "sha256": "bfe88e621c2cd722e27f2cf714dc7daab5faddba8d39b0dfcb86145d859661ca",
+      "sha256Source": "vidora-build"
     },
     {
       "id": 108,

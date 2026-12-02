@@ -1,4 +1,4 @@
-import type { BrowserFfmpegFactory, WorkspaceFiles } from "@jynco/nodes-scaffold/runtime";
+import type { BrowserFfmpegFactory, WorkspaceFiles } from "@vidora/nodes-scaffold/runtime";
 
 const videoFormats = "mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi,mpegts,mpeg,flv,ogg,asf";
 

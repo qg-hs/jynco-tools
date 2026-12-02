@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# != 2 ]]; then
-  echo "Usage: bash nodes/canvasNote/build.sh <Jynco checkout> <new output directory>" >&2
+  echo "Usage: bash nodes/canvasNote/build.sh <Vidora checkout> <new output directory>" >&2
   exit 2
 fi
 sourceDir=$(cd "$(dirname "$0")" && pwd -P)

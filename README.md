@@ -1,6 +1,7 @@
-# 景初 · 插件工坊
+# 维景 · 插件工坊
 
-浏览和搜索景初插件目录。已获授权的插件可以直接下载，也可以通过 `jynco://install` 唤起景初桌面端确认安装。公开站点不调用市场 API。
+浏览和搜索维景（vidora）插件目录。支持安装的插件可通过 `vidora://install` 唤起维景桌面端确认安装。
+[公开站点](https://qg-hs.github.io/vidora-tools/)不调用市场 API。
 
 ## 公开目录
 
@@ -15,18 +16,20 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 `coverFiles` 目录。快照只收录本地图片路径，不含签名网址。没有市场封面时，页面标明使用分类配图。
 
 公开目录只展示已批准的非节点插件；未适配的节点可查看状态，但不能下载。客户端内置的节点不重复发布。
-原生节点源码位于 `nodes/`。在已安装依赖的景初源码旁，可用
-`bash nodes/canvasNote/build.sh <景初源码目录> <新的输出目录>` 构建便利贴；构建只写临时目录和指定输出。
-发布时用 `--native-node 110=<输出目录>/canvasNote.umd.js` 替换原目录条目。这是独立实现，不迁移旧版便签数据。
-视频尾帧可用 `bash nodes/buildNode.sh nodes/videoTail <景初源码目录> <新的输出目录>` 构建，
-发布参数为 `--native-node 165=<输出目录>/tailImageNode.umd.js`。它接收一个工作区视频并输出 PNG，不导出尾段视频。
-段落拆分可用 `bash nodes/buildNode.sh nodes/paragraphSplit <景初源码目录> <新的输出目录>` 构建，
-发布参数为 `--native-node 109=<输出目录>/paragraphSplitNode.umd.js`。使用 `bun test nodes/paragraphSplit/tests` 运行拆分与排布测试。
+维景节点使用 MF2，当前客户端不提供外部节点安装入口。工坊的节点下载是 **开发包**，包含 `source/`、
+`mf/` 和 `metadata/`。开发者可将 `source/` 放入维景主仓 `packages/nodes/<节点名>/`，安装依赖后随主仓构建。
+原生节点源码位于 `nodes/`。在已安装依赖的维景源码旁，可用
+`bash nodes/canvasNote/build.sh <维景源码目录> <新的输出目录>` 构建便利贴；构建只写临时目录和指定输出。
+发布时用 `--native-node 110=<输出目录>/canvasNote.node.zip` 替换原目录条目。这是独立实现，不迁移旧版便签数据。
+视频尾帧可用 `bash nodes/buildNode.sh nodes/tailImageNode <维景源码目录> <新的输出目录>` 构建，
+发布参数为 `--native-node 165=<输出目录>/tailImageNode.node.zip`。它接收一个工作区视频并输出 PNG，不导出尾段视频。
+段落拆分可用 `bash nodes/buildNode.sh nodes/paragraphSplitNode <维景源码目录> <新的输出目录>` 构建，
+发布参数为 `--native-node 109=<输出目录>/paragraphSplitNode.node.zip`。使用 `bun test nodes/paragraphSplitNode/tests` 运行拆分与排布测试。
 
 `python3 -B exportCatalog.py --build-pages _site` 可生成本地预览产物（要求 `_site` 不存在）。构建会复核引用包的 SHA-256。
 站点发布 `SHA256SUMS`，可在产物目录运行 `shasum -a 256 -c SHA256SUMS`。已发布包的详情标明校验值来源：
-景初工坊构建包按发布产物记录，市场包必须与上游声明匹配。仅有本地哈希不代表上游校验通过；不匹配的市场包不发布。
-当前景初安装协议不会读取此清单，公开校验值用于发布门禁和手动复核。
+维景工坊构建包按发布产物记录，市场包必须与上游声明匹配。仅有本地哈希不代表上游校验通过；不匹配的市场包不发布。
+当前维景安装协议不会读取此清单，公开校验值用于发布门禁和手动复核。
 撤下下载时，从快照移除相应包链接并重新部署；已进入公开 Git 历史或被下载的副本不会因此收回。
 
 ## 本地模式
@@ -35,7 +38,7 @@ GitHub Pages 使用 GitHub Actions 发布 `main`。发布产物仅包含站点�
 
 1. 通过环境变量 `TOONFLOW_TOKEN` 或仓库根目录的 `toonflowToken.txt` 提供自己的令牌（令牌文件权限应为 `600`）。
 2. 运行 `python3 updatePlugins.py` 同步本地目录。
-3. 运行 `python3 servePlugins.py`，打开本机服务，可下载已校验的安装包。点击安装需要本机已安装景初桌面端，并在应用内确认。
+3. 运行 `python3 servePlugins.py`，打开本机服务，可下载已校验的安装包。点击安装需要本机已安装维景桌面端，并在应用内确认。
 
 ## 许可证
 

@@ -17,8 +17,8 @@
 
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from "vue";
-import { useVueFlow } from "@vue-flow/core";
-import { nodeSkeleton, useNode, useNodeInputs, type NodeHandle } from "@jynco/nodes-scaffold/runtime";
+import { useVueFlow } from "@vidora/nodes-scaffold/flowCompat";
+import { nodeSkeleton, useNode, useNodeInputs, type NodeHandle } from "@vidora/nodes-scaffold/runtime";
 import { buildTextNodes, splitParagraphs, textNodeType } from "./paragraphs";
 
 defineOptions({
@@ -64,7 +64,7 @@ function createTextNodes() {
   const current = preview.value;
   if (!current || source.value?.key !== current.key || source.value.text !== current.text) return;
   if (flow.findNode(id) !== node || !flow.nodeTypes?.value?.[textNodeType]) {
-    message.value = "请在当前画布启用并加载景初内置文本节点";
+    message.value = "请在当前画布启用并加载维景内置文本节点";
     return;
   }
   preview.value = undefined;

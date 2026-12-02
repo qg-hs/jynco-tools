@@ -1,10 +1,12 @@
 const labels = { node: "节点", tool: "工具", skill: "技能", ext: "文件扩展", agent: "团队", provider: "供应商" };
-const statusLabels = { ready: "可安装", builtin: "景初内置", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
-const checksumSources = { "jynco-build": "景初工坊构建", market: "上游市场校验" };
+const statusLabels = { ready: "可安装", "build-only": "开发包", builtin: "维景内置", legacy: "待适配", unverified: "待校验", missing: "文件不可用", unpublished: "仅供浏览" };
+const installTypes = new Set(["tool", "skill", "provider", "agent"]);
+const checksumSources = { "vidora-build": "维景工坊构建", market: "上游市场校验" };
 const publicHints = {
-  ready: "仅安装你信任的插件；景初会在安装前要求确认。",
-  builtin: "景初已随桌面端提供此节点。在画布中添加「3D导演台」，无需重复安装。",
-  legacy: "当前包使用 Toonflow 旧格式，需要用景初脚手架重新构建。",
+  ready: "仅安装你信任的插件；维景会在安装前要求确认。",
+  "build-only": "此 MF2 节点随维景主应用构建。开发包包含源码和资源，不能在现有桌面端一键安装。",
+  builtin: "维景已随桌面端提供此节点。在画布中添加「3D导演台」，无需重复安装。",
+  legacy: "当前包使用 Toonflow 旧格式，需要用维景脚手架重新构建。",
   unverified: "文件缺少可信的 SHA-256 或校验不一致，暂不开放下载。",
   missing: "尚未取得可用的安装包。",
   unpublished: "当前未公开此插件的安装包。",
@@ -75,11 +77,13 @@ function cover(plugin) {
 function packageAddress(plugin) {
   const path = plugin.packagePath || "";
   const match = /^\/packages\/(\d+)\/([a-f0-9]{64})\/([^/?#]+)$/.exec(path);
-  if (plugin.status !== "ready" || !Object.hasOwn(labels, plugin.type) || match?.[1] !== String(plugin.id)) return null;
+  const isNodeBundle = plugin.type === "node" && plugin.status === "build-only";
+  if ((!isNodeBundle && !isInstallable(plugin)) || match?.[1] !== String(plugin.id)) return null;
   if (plugin.sha256 !== undefined && plugin.sha256 !== match[2]) return null;
   try {
     const filename = decodeURIComponent(match[3]);
     if (!filename || filename === "." || filename === ".." || /[\\/\u0000-\u001f\u007f]/.test(filename)) return null;
+    if (isNodeBundle && !/^[a-z][a-zA-Z0-9]*\.node\.zip$/.test(filename)) return null;
     const base = new URL("./", import.meta.url);
     const address = new URL("." + path, base);
     if (address.origin !== base.origin || address.pathname !== base.pathname + path.slice(1)) return null;
@@ -87,6 +91,15 @@ function packageAddress(plugin) {
   } catch {
     return null;
   }
+}
+
+function isInstallable(plugin) {
+  return plugin.status === "ready" && installTypes.has(plugin.type);
+}
+
+function visibleStatus(plugin, address) {
+  if (address) return plugin.status;
+  return plugin.status === "ready" || plugin.status === "build-only" ? "missing" : plugin.status;
 }
 
 function statusLabel(plugin, status) {
@@ -111,19 +124,21 @@ function appendPackageActions(actions, plugin, address) {
     }
     return;
   }
-  const download = element("a", "detailsButton", "下载");
+  const download = element("a", "detailsButton", isInstallable(plugin) ? "下载" : "下载开发包");
   download.href = address.href;
   download.download = "";
   download.setAttribute("aria-label", "下载 " + plugin.name);
+  actions.append(download);
+  if (!isInstallable(plugin)) return;
 
-  const scheme = new URL("jynco://install");
+  const scheme = new URL("vidora://install");
   scheme.searchParams.set("type", plugin.type);
   scheme.searchParams.set("url", address.href);
-  const link = element("a", "installButton", "＋ 安装到景初");
+  const link = element("a", "installButton", "＋ 安装到维景");
   link.href = scheme.href;
-  link.setAttribute("aria-label", "安装 " + plugin.name + " 到景初");
+  link.setAttribute("aria-label", "安装 " + plugin.name + " 到维景");
   link.addEventListener("click", () => {
-    const message = "请在景初中确认安装。若未唤起，可先下载安装包，再在桌面端手动导入。";
+    const message = "请在维景中确认安装。若未唤起，可先下载安装包，再在桌面端手动导入。";
     if (link.closest("dialog")) {
       document.querySelector("#detailHint").textContent = message;
       return;
@@ -133,12 +148,12 @@ function appendPackageActions(actions, plugin, address) {
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => { notice.className = "srOnly"; notice.textContent = ""; }, 9000);
   });
-  actions.append(download, link);
+  actions.append(link);
 }
 
 function details(plugin) {
   const address = packageAddress(plugin);
-  const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
+  const status = visibleStatus(plugin, address);
   document.querySelector("#detailType").textContent = labels[plugin.type] || plugin.type;
   document.querySelector("#detailTitle").textContent = plugin.name || plugin.identifier || "未命名插件";
   document.querySelector("#detailCover").replaceChildren(cover(plugin));
@@ -160,7 +175,7 @@ function details(plugin) {
 
 function card(plugin) {
   const address = packageAddress(plugin);
-  const status = address ? "ready" : (plugin.status === "ready" ? "missing" : plugin.status);
+  const status = visibleStatus(plugin, address);
   const item = element("article", "card");
   const top = cover(plugin);
   const badge = element("span", "badge", statusLabel(plugin, status));
@@ -210,7 +225,7 @@ function drawCards() {
   const found = state.plugins.filter(plugin => {
     const searchable = [plugin.name, plugin.supplier, plugin.identifier, plugin.description].join(" ").toLocaleLowerCase();
     return (state.category === "all" || plugin.type === state.category)
-      && (!check.checked || packageAddress(plugin)) && terms.every(term => searchable.includes(term));
+      && (!check.checked || (isInstallable(plugin) && packageAddress(plugin))) && terms.every(term => searchable.includes(term));
   });
   result.textContent = "显示 " + found.length + " / " + state.plugins.length + " 个插件";
   grid.replaceChildren(...(found.length ? found.map(card) : [element("p", "empty", "没有匹配的插件。试试其他关键词，或清除筛选。")]));
@@ -227,15 +242,15 @@ async function load() {
     const { plugins, mode } = await response.json();
     if (!Array.isArray(plugins)) throw new Error("目录格式无效");
     state.publicCatalog = mode === "public";
-    const ready = new Set(plugins.filter(packageAddress));
+    const ready = new Set(plugins.filter(plugin => isInstallable(plugin) && packageAddress(plugin)));
     for (const item of document.querySelectorAll("[data-local-only]")) item.hidden = state.publicCatalog;
     for (const item of document.querySelectorAll("[data-install-only]")) item.hidden = state.publicCatalog && !ready.size;
     if (state.publicCatalog && !ready.size) check.checked = false;
     document.querySelector("#catalogMode").textContent = state.publicCatalog ? "公开目录" : "本地目录";
     document.querySelector("#checksumList").hidden = !state.publicCatalog;
     document.querySelector("#catalogFooter").textContent = state.publicCatalog
-      ? (ready.size ? "仅标记为可安装的插件提供下载；安装由景初确认。" : "公开目录仅供浏览，未发布安装包。")
-      : "网页仅唤起景初，安装前仍需在应用内确认。";
+      ? "「可安装」插件可唤起维景；「开发包」仅供随应用构建。"
+      : "网页仅唤起维景，安装前仍需在应用内确认。";
     state.plugins = plugins.sort((a, b) => Number(ready.has(b)) - Number(ready.has(a)) || b.id - a.id);
     document.querySelector("#totalCount").textContent = state.plugins.length;
     document.querySelector("#readyCount").textContent = ready.size;

@@ -1,0 +1,24 @@
+{
+  "name": "@vidora-tools/video-tail",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.42",
+    "@xyflow/vue": "^2.0.3",
+    "element-plus": "^2.14.5"
+  },
+  "devDependencies": {
+    "@vidora/nodes-scaffold": "workspace:*",
+    "@vidora/model-icons": "workspace:*",
+    "@earendil-works/pi-agent-core": "1.7.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.2.2",
+    "vue-tsc": "^3.3.11"
+  }
+}

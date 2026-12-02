@@ -22,12 +22,9 @@ assets = {
 }
 catalogPaths = ("/api/catalog", "/api/catalog.json")
 formats = {
-    "node": r"[a-z][a-zA-Z0-9]*\.umd\.js",
     "tool": r"[a-z][a-zA-Z0-9]*\.tool\.js",
-    "ext": r"(?:[a-z][a-zA-Z0-9]*\.ext\.js|ext-[a-z][a-zA-Z0-9]*\.umd\.js)",
     "skill": r"[^\\/\x00-\x1f\x7f]+\.(?i:zip|md)",
 }
-headers = {"node": (b"jyncoNode", b"toonflowNode"), "tool": (b"jyncoTool", b"toonflowTool"), "ext": (b"jyncoExt", b"toonflowExt")}
 
 
 def safe_file(relative, kind):
@@ -49,7 +46,7 @@ def skill_issue(data, name):
         with ZipFile(BytesIO(data)) as archive:
             entries = archive.infolist()
             if len(entries) > 2000 or sum(x.file_size for x in entries) > maxBytes:
-                return "技能包解压后超出景初限制"
+                return "技能包解压后超出维景限制"
             files = []
             seen = set()
             for entry in entries:
@@ -77,15 +74,10 @@ def skill_issue(data, name):
 def compatibility(kind, name, payload):
     if kind == "skill":
         return skill_issue(payload, name)
-    marker, old_marker = headers[kind]
-    if payload.startswith(b"/*! " + old_marker + b":"):
-        return "这是 Toonflow 旧格式，需要用景初脚手架重新构建"
-    if not payload.startswith(b"/*! " + marker + b":"):
-        return "缺少景初插件元数据"
-    if kind == "node":
-        expected = name.removesuffix(".umd.js").encode("ascii")
-        if b"jyncoNodeHost" not in payload or b"jyncoNodes." + expected not in payload:
-            return "节点导出与文件名或景初宿主不匹配"
+    if kind == "tool" and payload.startswith(b"/*! toonflowTool:"):
+        return "这是 Toonflow 旧格式，需要用维景脚手架重新构建"
+    if kind != "tool" or not payload.startswith(b"/*! vidoraTool:"):
+        return "缺少维景插件元数据"
     return ""
 
 
@@ -98,6 +90,8 @@ def installability(row, kind):
     download = row.get("download", {})
     if download.get("status") in ("hash_mismatch", "unverified"):
         return "unverified", "校验不通过或缺少市场哈希，文件已隔离", None
+    if kind in ("node", "ext"):
+        return "legacy", "维景仅加载随应用构建的节点和扩展，不能安装旧版文件", None
     digest = row.get("marketSha256") or ""
     if (download.get("status") != "downloaded" or download.get("marketHashVerified") is not True
             or not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None
@@ -112,22 +106,17 @@ def installability(row, kind):
         return "missing", "找不到与目录匹配的本地文件，请重新同步", None
     try:
         if file.stat().st_size > maxBytes:
-            return "legacy", "安装包超过景初的 20 MB 限制", None
-        if kind in headers and kind != "node":
+            return "legacy", "安装包超过维景的 20 MB 限制", None
+        if kind == "tool":
             with file.open("rb") as source:
                 issue = compatibility(kind, filename, source.read(32))
-        elif kind == "node":
-            with file.open("rb") as source:
-                prefix = source.read(32)
-            issue = (compatibility(kind, filename, read_package(file)) if prefix.startswith(b"/*! jyncoNode:")
-                     else compatibility(kind, filename, prefix))
         else:
             issue = compatibility(kind, filename, read_package(file))
     except OSError:
         return "missing", "本地文件无法读取，请重新同步", None
     if issue:
         return "legacy", issue, None
-    return "ready", "打开景初后，由你确认安装", (file, digest)
+    return "ready", "打开维景后，由你确认安装", (file, digest)
 
 
 def catalog():
@@ -225,7 +214,7 @@ def main():
     if not 1 <= options.port <= 65535:
         parser.error("端口必须在 1 到 65535 之间")
     with ThreadingHTTPServer(("127.0.0.1", options.port), CatalogHandler) as server:
-        print(f"景初插件工坊：http://127.0.0.1:{server.server_port} （Ctrl+C 停止）", flush=True)
+        print(f"维景插件工坊：http://127.0.0.1:{server.server_port} （Ctrl+C 停止）", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

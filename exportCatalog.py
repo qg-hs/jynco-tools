@@ -4,11 +4,14 @@
 import argparse
 from hashlib import sha256
 from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 from shutil import copyfile
+import stat
 from urllib.parse import quote, unquote
+from zipfile import BadZipFile, ZipFile
 
 import servePlugins
 from servePlugins import catalog, compatibility, formats, maxBytes, read_package
@@ -17,6 +20,7 @@ root = Path(__file__).resolve().parent
 pages = root / "pages"
 snapshot = pages / "catalog.json"
 packagePattern = re.compile(r"/packages/([0-9]+)/([a-f0-9]{64})/([^/?#]+)")
+nodePackagePattern = re.compile(r"([a-z][a-zA-Z0-9]*)\.node\.zip")
 coverPattern = re.compile(r"([a-f0-9]{64})\.(png|jpg|webp|gif)")
 maxCoverBytes = 4 * 1024 * 1024
 builtinNodes = {195}
@@ -24,12 +28,15 @@ builtinNodes = {195}
 
 def packageParts(plugin):
     match = packagePattern.fullmatch(plugin["packagePath"])
-    if not match or match[1] != str(plugin["id"]) or plugin["status"] != "ready":
+    isNode = plugin["type"] == "node"
+    expectedStatus = "build-only" if isNode else "ready"
+    expectedSource = "vidora-build" if isNode else "market"
+    if not match or match[1] != str(plugin["id"]) or plugin["status"] != expectedStatus:
         raise ValueError(f"目录中有无效的包路径（ID {plugin['id']}）")
-    if plugin.get("sha256") != match[2] or plugin.get("sha256Source") not in ("jynco-build", "market"):
+    if plugin.get("sha256") != match[2] or plugin.get("sha256Source") != expectedSource:
         raise ValueError(f"安装包缺少可信的 SHA-256 或与路径不符（ID {plugin['id']}）")
     name = unquote(match[3], errors="strict")
-    pattern = formats.get(plugin["type"])
+    pattern = nodePackagePattern if isNode else formats.get(plugin["type"])
     if (not pattern or len(name.encode("utf-16-le")) > 256
             or quote(name, safe="") != match[3] or not re.fullmatch(pattern, name)):
         raise ValueError(f"无效的包文件名（ID {plugin['id']}）")
@@ -42,9 +49,12 @@ def verifiedPackage(source, digest, plugin):
     data = read_package(source)
     if len(data) > maxBytes or sha256(data).hexdigest() != digest:
         raise ValueError(f"安装包 SHA-256 校验失败或超出大小限制（ID {plugin['id']}）")
-    issue = compatibility(plugin["type"], source.name, data)
-    if issue:
-        raise ValueError(f"安装包不兼容（ID {plugin['id']}）：{issue}")
+    if plugin["type"] == "node":
+        nodeMetadata(source.name, data)
+    else:
+        issue = compatibility(plugin["type"], source.name, data)
+        if issue:
+            raise ValueError(f"安装包不兼容（ID {plugin['id']}）：{issue}")
     return data
 
 
@@ -64,26 +74,52 @@ def coverContent(source, filename):
     return data
 
 
+def nodeMetadata(name, data):
+    match = nodePackagePattern.fullmatch(name)
+    if not match or len(data) > maxBytes:
+        raise ValueError(f"无效的维景节点开发包：{name}")
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            entries = archive.infolist()
+            if len(entries) > 2000 or sum(entry.file_size for entry in entries) > maxBytes:
+                raise ValueError("节点开发包超出解压限制")
+            seen = set()
+            for entry in entries:
+                parts = entry.filename.split("/")
+                if (parts[0] not in ("mf", "metadata", "source", "licenses")
+                        or any(not re.fullmatch(r"[a-zA-Z0-9_.-]+", p) or p in (".", "..") for p in parts)
+                        or entry.filename.casefold() in seen or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)
+                        or entry.flag_bits & ~0x080e or entry.compress_type not in (0, 8)):
+                    raise ValueError("节点开发包包含无效的 ZIP 条目")
+                seen.add(entry.filename.casefold())
+            for path in ("mf/remoteEntry.js", "source/src/index.vue", "licenses/vidora-tools.txt"):
+                if not archive.getinfo(path).file_size:
+                    raise ValueError(f"节点开发包缺少有效文件：{path}")
+            meta = json.loads(archive.read("metadata/plugin.json"))
+            mf = json.loads(archive.read("mf/mf-manifest.json"))
+            if (meta["name"] != match[1] or mf["name"] != f"vidora_nodes_{match[1]}"
+                    or mf["metaData"]["remoteEntry"]["name"] != "remoteEntry.js" or archive.testzip()):
+                raise ValueError("节点开发包的 MF2 清单与包名不匹配")
+    except (BadZipFile, KeyError, RuntimeError) as error:
+        raise ValueError(f"节点开发包缺少 MF2 资源或内容无效：{name}") from error
+    if not all(isinstance(meta.get(k), str) and 0 < len(meta[k]) <= 200 for k in ("displayName", "author", "version")):
+        raise ValueError(f"节点元数据无效：{name}")
+    return meta
+
+
 def nativeNode(pluginId, source):
     source = source.resolve(strict=True)
-    if not source.is_file() or not re.fullmatch(formats["node"], source.name):
-        raise ValueError(f"无效的景初节点文件（ID {pluginId}）")
+    if not source.is_file():
+        raise ValueError(f"找不到维景节点开发包（ID {pluginId}）")
     data = read_package(source)
-    if len(data) > maxBytes or compatibility("node", source.name, data):
-        raise ValueError(f"节点未通过景初格式验证（ID {pluginId}）")
-    header = re.match(rb"/\*! jyncoNode:(.+?) \*/\r?\n", data)
-    if not header:
-        raise ValueError(f"节点缺少元数据（ID {pluginId}）")
-    meta = json.loads(header[1])
+    meta = nodeMetadata(source.name, data)
     digest = sha256(data).hexdigest()
     record = {
         "name": meta["displayName"], "supplier": meta["author"], "version": meta["version"],
-        "identifier": source.name.removesuffix(".umd.js"),
-        "status": "ready", "packagePath": f"/packages/{pluginId}/{digest}/{source.name}",
-        "sha256": digest, "sha256Source": "jynco-build",
+        "identifier": meta["name"],
+        "status": "build-only", "packagePath": f"/packages/{pluginId}/{digest}/{source.name}",
+        "sha256": digest, "sha256Source": "vidora-build",
     }
-    if not all(isinstance(meta[k], str) and 0 < len(meta[k]) <= 200 for k in ("displayName", "author", "version")):
-        raise ValueError(f"节点元数据无效（ID {pluginId}）")
     return record, data
 
 
@@ -97,9 +133,9 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
         raise ValueError(f"没有可用安装包的 ID：{sorted(approved - known)}")
     nativeNodes = nativeNodes or {}
     if set(nativeNodes) - {plugin["id"] for plugin in plugins if plugin["type"] == "node"} or set(nativeNodes) & builtinNodes:
-        raise ValueError("景初节点必须对应非内置的原目录节点 ID")
+        raise ValueError("维景节点必须对应非内置的原目录节点 ID")
     if set(nativeNodes) & approved:
-        raise ValueError("同一个节点不能同时选择景初构建包和上游包")
+        raise ValueError("同一个节点不能同时选择维景构建包和上游包")
     records = []
     packages = []
     for plugin in plugins:
@@ -118,7 +154,7 @@ def exportCatalog(approved, coverIndex=None, nativeNodes=None):
             relative, _ = packageParts(record)
             packages.append((pages / relative, content))
         elif pluginId in builtinNodes:
-            record.update(status="builtin", supplier="景初", version="")
+            record.update(status="builtin", supplier="维景", version="")
         filename = covers.get(str(pluginId)) if pluginId not in nativeNodes and pluginId not in builtinNodes else None
         if filename:
             data = coverContent(coverIndex.parent / "coverFiles" / filename, filename)
@@ -186,7 +222,7 @@ def buildPages(output):
             (output / "covers").mkdir(exist_ok=True)
             (output / path).write_bytes(coverContent(pages / path, match[1]))
         if "packagePath" not in plugin:
-            if plugin.get("status") == "ready" or "sha256" in plugin or "sha256Source" in plugin:
+            if plugin.get("status") in ("ready", "build-only") or "sha256" in plugin or "sha256Source" in plugin:
                 raise ValueError(f"无安装包的目录记录不能发布校验值（ID {plugin['id']}）")
             continue
         relative, digest = packageParts(plugin)
@@ -206,7 +242,7 @@ if __name__ == "__main__":
     options.add_argument("--build-pages", type=Path, help="将公开内容写入新的构建目录")
     parser.add_argument("--source-dir", type=Path, help="同步脚本的输出目录，默认项目目录")
     parser.add_argument("--cover-index", type=Path, help="明确允许公开的封面索引，图片放在同目录的 coverFiles 中")
-    parser.add_argument("--native-node", action="append", default=[], metavar="ID=FILE", help="发布由景初脚手架构建的原生节点，可重复")
+    parser.add_argument("--native-node", action="append", default=[], metavar="ID=FILE", help="发布由维景脚手架构建的原生节点，可重复")
     args = parser.parse_args()
     try:
         if args.build_pages:

@@ -1,8 +1,8 @@
-import { createNodeConfig } from "@jynco/nodes-scaffold";
+import { createNodeConfig } from "@vidora/nodes-scaffold";
 
 export default createNodeConfig({
   name: "canvasNote",
-  displayName: "便利贴（景初版）",
+  displayName: "便利贴（维景版）",
   author: "qg-hs",
-  github: "https://github.com/qg-hs/jynco-tools",
-}, import.meta.url, { outDir: "dist", syncToData: false });
+  github: "https://github.com/qg-hs/vidora-tools",
+}, import.meta.url);

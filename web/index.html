@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览和搜索景初插件目录。">
-  <title>景初 · 插件工坊</title>
-  <link rel="stylesheet" href="./styles.css?r=sha256">
-  <script type="module" src="./catalog.js?r=sha256"></script>
+  <meta name="description" content="浏览和搜索维景插件目录。">
+  <title>维景 · 插件工坊</title>
+  <link rel="stylesheet" href="./styles.css?r=vidora">
+  <script type="module" src="./catalog.js?r=vidora"></script>
 </head>
 <body>
   <header class="topBar">
     <div class="shell topInner">
-      <a class="brand" href="./" aria-label="景初插件工坊首页">
+      <a class="brand" href="./" aria-label="维景插件工坊首页">
         <span class="brandMark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none"><path d="M7 11V7h5m8 0h5v4m0 10v4h-5m-8 0H7v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 11 8 5-8 5V11Z" fill="currentColor"/></svg>
         </span>
-        <span>景初 <span class="brandDivider">/</span> <span class="brandSection">插件工坊</span></span>
+        <span>维景 <span class="brandDivider">/</span> <span class="brandSection">插件工坊</span></span>
       </a>
       <span class="localLabel"><span></span> <span id="catalogMode">插件目录</span></span>
     </div>
@@ -24,12 +24,12 @@
   <main class="shell">
     <section class="hero" aria-labelledby="pageTitle">
       <div class="heroContent">
-        <p class="eyebrow"><span></span> JYNCO WORKSHOP</p>
+        <p class="eyebrow"><span></span> vidora WORKSHOP</p>
         <h1 id="pageTitle">插件<span>工坊</span></h1>
         <p class="heroDescription">为你的画布、创作流程和 Agent 找到合适的插件。</p>
         <dl class="stats" aria-label="目录统计">
           <div><dt>收录插件</dt><dd id="totalCount">—</dd></div>
-          <div data-install-only hidden><dt>可下载和安装</dt><dd id="readyCount">—</dd></div>
+          <div data-install-only hidden><dt>可一键安装</dt><dd id="readyCount">—</dd></div>
           <div data-local-only hidden><dt>校验隔离</dt><dd id="isolatedCount">—</dd></div>
         </dl>
       </div>
@@ -66,7 +66,7 @@
     </section>
   </main>
 
-  <footer class="shell siteFooter"><span>景初 · 插件工坊</span><span id="catalogFooter"></span><a id="checksumList" href="./SHA256SUMS" hidden>SHA-256 校验清单</a></footer>
+  <footer class="shell siteFooter"><span>维景 · 插件工坊</span><span id="catalogFooter"></span><a id="checksumList" href="./SHA256SUMS" hidden>SHA-256 校验清单</a></footer>
   <dialog id="details" class="details" aria-labelledby="detailTitle">
     <div class="detailHeader"><div><p id="detailType" class="eyebrow"></p><h2 id="detailTitle"></h2></div><button id="closeDetail" class="iconButton" type="button" aria-label="关闭详情">×</button></div>
     <div id="detailCover" class="detailCover"></div>

@@ -25,8 +25,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useVueFlow } from "@vue-flow/core";
-import { nodeSkeleton, useNode } from "@jynco/nodes-scaffold/runtime";
+import { useVueFlow } from "@vidora/nodes-scaffold/flowCompat";
+import { nodeSkeleton, useNode } from "@vidora/nodes-scaffold/runtime";
 
 defineOptions({ inheritAttrs: false });
 

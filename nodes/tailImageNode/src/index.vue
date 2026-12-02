@@ -12,8 +12,8 @@
 
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, shallowRef, watch } from "vue";
-import { useVueFlow } from "@vue-flow/core";
-import { nodeSkeleton, useNode, useNodeInputs, type NodeHandle, type NodeOutput } from "@jynco/nodes-scaffold/runtime";
+import { useVueFlow } from "@vidora/nodes-scaffold/flowCompat";
+import { nodeSkeleton, useNode, useNodeInputs, type NodeHandle, type NodeOutput } from "@vidora/nodes-scaffold/runtime";
 import { extractTailFrame, isWorkspaceVideoPath } from "./tailFrame";
 
 defineOptions({
